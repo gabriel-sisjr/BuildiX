@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a new feature or a change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion.
+
+        A rewrite of the core is planned before the first release. The planned work is in
+        [ROADMAP.md](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/ROADMAP.md)
+        (in Portuguese). Check it first: your idea may already be on it.
+
+        For questions, use
+        [GitHub Discussions](https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do, and why Buildix makes it hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The behavior or API you would like. A code sample helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other solutions or workarounds you considered.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else, such as how other libraries solve it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and the roadmap.
+          required: true

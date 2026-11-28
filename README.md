@@ -220,7 +220,9 @@ A rewrite of the core is planned before the first release. It covers:
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the prerequisites, the build and test commands, the branch model and the commit and pull request conventions. For anything larger than a small fix, open an issue first to discuss what you would like to change.
+
+Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## 📝 License
 

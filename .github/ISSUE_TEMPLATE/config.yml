@@ -1,0 +1,9 @@
+# Issues must use one of the forms in this folder.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/gabriel-sisjr/DynamicQueryBuilder/security/advisories/new
+    about: Report it privately through a security advisory, never in a public issue (SECURITY.md).
+  - name: Ask a question
+    url: https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions
+    about: Questions and ideas that are not a bug report or a feature request.
