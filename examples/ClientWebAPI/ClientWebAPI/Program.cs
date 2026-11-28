@@ -1,6 +1,6 @@
-using DynamicQueryBuilder;
-using DynamicQueryBuilder.Models.Enums.Helpers.Databases;
-using DynamicQueryBuilder.Models.Helpers;
+using Buildix;
+using Buildix.Models.Enums.Helpers.Databases;
+using Buildix.Models.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 

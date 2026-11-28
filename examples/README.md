@@ -1,8 +1,9 @@
 # Examples
 
-Both example projects are part of `DynamicQueryBuilder.sln` and reference the library in
-`src/DynamicQueryBuilder` with a `ProjectReference`, so they always build against the code in this
-repository, not against a NuGet package.
+Both example projects are part of `Buildix.sln` and reference the library in `src/Buildix` with a
+`ProjectReference`, so they always build against the code in this repository, not against a NuGet package.
+The controller, its route and the configuration key still use the library's old name, DynamicQueryBuilder;
+they change when the example is rewritten.
 
 > **Local use only.** `ClientWebAPI` has no authentication and returns the structure of the database to
 > anyone who can reach it. Do not deploy it or expose it to a network.
@@ -88,7 +89,7 @@ names both options.
 From the repository root:
 
 ```bash
-dotnet build DynamicQueryBuilder.sln
+dotnet build Buildix.sln
 
 dotnet run --project examples/ClientWebAPI/ClientWebAPI
 # in another terminal:

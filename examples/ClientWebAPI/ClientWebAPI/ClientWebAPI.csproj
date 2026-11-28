@@ -12,7 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../../src/DynamicQueryBuilder/DynamicQueryBuilder.csproj" />
+        <ProjectReference Include="../../../src/Buildix/Buildix.csproj" />
     </ItemGroup>
 
 </Project>
