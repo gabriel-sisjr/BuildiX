@@ -1,0 +1,34 @@
+<Project>
+
+    <!--
+      Settings for the projects under src/, on top of the repository-wide ones. MSBuild
+      imports only the nearest Directory.Build.props, so this file imports the root one
+      first. The package metadata shared by every Buildix package lives here; a project
+      file keeps what is specific to its package (description, tags, readme) and opts in
+      to packing with IsPackable=true.
+    -->
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <!-- Package metadata. -->
+    <PropertyGroup>
+        <PackageProjectUrl>https://gabriel-sisjr.github.io/DynamicQueryBuilder/</PackageProjectUrl>
+        <RepositoryType>git</RepositoryType>
+        <!-- Puts the repository URL and the commit in the nuspec (Source Link itself is built into the SDK). -->
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageIcon>logo-128-128.png</PackageIcon>
+    </PropertyGroup>
+
+    <!-- Symbols (a .snupkg next to the .nupkg) and package validation at pack time. -->
+    <PropertyGroup>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <!-- Checks that every target framework exposes a compatible API. -->
+        <EnablePackageValidation>true</EnablePackageValidation>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Source: assets/logo.svg. -->
+        <None Include="$(MSBuildThisFileDirectory)../assets/logo-128-128.png" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
+
+</Project>

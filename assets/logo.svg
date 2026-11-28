@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!--
+    Buildix logo. Same visual language as Coordix: a blue hexagon with a node on each
+    vertex, a symbol inside (a table checked against the schema) and a navy wordmark.
+    The wordmark is outlined from Poppins SemiBold (SIL Open Font License 1.1), so no
+    font is needed to render it. PNG sizes in this folder are rendered from this file.
+  -->
+  <title>Buildix</title>
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="97" x2="0" y2="647">
+      <stop offset="0" stop-color="#2A9BE2" />
+      <stop offset="1" stop-color="#1B6CC2" />
+    </linearGradient>
+    <clipPath id="table">
+      <rect x="376" y="268" width="232" height="176" rx="18" />
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#FFFFFF" />
+  <polygon points="512,128 723.3,250 723.3,494 512,616 300.7,494 300.7,250" fill="none" stroke="url(#blue)" stroke-width="18" stroke-linejoin="round" />
+  <g fill="url(#blue)">
+    <circle cx="512" cy="128" r="31" />
+    <circle cx="723.3" cy="250" r="31" />
+    <circle cx="723.3" cy="494" r="31" />
+    <circle cx="512" cy="616" r="31" />
+    <circle cx="300.7" cy="494" r="31" />
+    <circle cx="300.7" cy="250" r="31" />
+  </g>
+  <g>
+    <rect x="376" y="268" width="232" height="46" fill="url(#blue)" clip-path="url(#table)" />
+    <g stroke="url(#blue)" stroke-width="12" stroke-linecap="butt">
+      <line x1="376" y1="357.3" x2="608" y2="357.3" />
+      <line x1="376" y1="400.7" x2="608" y2="400.7" />
+      <line x1="453.3" y1="314" x2="453.3" y2="444" />
+      <line x1="530.7" y1="314" x2="530.7" y2="444" />
+    </g>
+    <rect x="376" y="268" width="232" height="176" rx="18" fill="none" stroke="url(#blue)" stroke-width="14" />
+  </g>
+  <circle cx="622" cy="454" r="68" fill="#FFFFFF" />
+  <circle cx="622" cy="454" r="54" fill="#122B47" />
+  <path d="M 597 455 L 615 473 L 648 438" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+  <path fill="#122B47" d="M322.2 823.6Q322.2 833.2 317.4 840.5Q312.7 847.8 303.8 851.9Q294.9 856 282.8 856H231.3V736.5H280.6Q292.7 736.5 301.5 740.5Q310.3 744.4 314.9 751.4Q319.4 758.4 319.4 767.3Q319.4 777.8 313.9 784.8Q308.3 791.8 299 794.7Q309.1 796.6 315.7 804.8Q322.2 813 322.2 823.6ZM255.2 785.8H277.1Q285.7 785.8 290.3 782Q294.9 778.1 294.9 770.9Q294.9 763.7 290.3 759.8Q285.7 755.9 277.1 755.9H255.2ZM297.8 820.7Q297.8 813 292.7 808.7Q287.6 804.3 278.8 804.3H255.2V836.5H279.4Q288.1 836.5 293 832.4Q297.8 828.3 297.8 820.7Z M430.9 761.2V856H406.7V844Q402.1 850.2 394.7 853.7Q387.2 857.2 378.5 857.2Q367.3 857.2 358.8 852.5Q350.2 847.8 345.4 838.6Q340.5 829.5 340.5 816.8V761.2H364.4V813.4Q364.4 824.7 370.1 830.8Q375.7 836.8 385.5 836.8Q395.4 836.8 401.1 830.8Q406.7 824.7 406.7 813.4V761.2Z M451.9 735.8Q451.9 729.8 456.1 725.8Q460.3 721.8 466.6 721.8Q473 721.8 477.2 725.8Q481.4 729.8 481.4 735.8Q481.4 741.8 477.2 745.8Q473 749.9 466.6 749.9Q460.3 749.9 456.1 745.8Q451.9 741.8 451.9 735.8ZM478.4 761.2V856H454.5V761.2Z M526 729.3V856H502.1V729.3Z M587 759.6Q596.2 759.6 604.6 763.6Q613 767.7 618 774.3V729.3H642.3V856H618V842Q613.5 849 605.5 853.3Q597.4 857.5 586.8 857.5Q574.8 857.5 564.9 851.4Q555 845.2 549.2 834Q543.5 822.8 543.5 808.2Q543.5 793.9 549.2 782.7Q555 771.6 564.9 765.6Q574.8 759.6 587 759.6ZM593 780.7Q586.3 780.7 580.6 783.9Q575 787.2 571.5 793.4Q568 799.7 568 808.2Q568 816.8 571.5 823.2Q575 829.6 580.7 833.1Q586.5 836.5 593 836.5Q599.6 836.5 605.5 833.1Q611.3 829.8 614.7 823.6Q618.1 817.3 618.1 808.6Q618.1 799.9 614.7 793.6Q611.3 787.4 605.5 784Q599.6 780.7 593 780.7Z M663.2 735.8Q663.2 729.8 667.3 725.8Q671.5 721.8 677.9 721.8Q684.2 721.8 688.4 725.8Q692.6 729.8 692.6 735.8Q692.6 741.8 688.4 745.8Q684.2 749.9 677.9 749.9Q671.5 749.9 667.3 745.8Q663.2 741.8 663.2 735.8ZM689.7 761.2V856H665.7V761.2Z M765.7 856 746.2 826.6 728.9 856H703.2L734.2 808.4L702.9 761.2H729.9L749.3 790.4L766.7 761.2H792.4L761.2 808.4L792.7 856Z" />
+</svg>

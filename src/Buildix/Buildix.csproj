@@ -6,9 +6,16 @@
         <Version>0.0.0.6</Version>
         <PackageId>Buildix</PackageId>
         <Title>Buildix</Title>
+        <Description>Pre-alpha .NET library that builds SQL SELECT statements with a fluent API and reads table and column metadata from a database (PostgreSQL; the MySQL reader currently fails). Values and identifiers are concatenated into the SQL text, not sent as parameters, so never pass untrusted input. The API will change.</Description>
+        <PackageTags>sql;query-builder;sql-builder;select;postgresql;mysql;schema;metadata</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README-Nuget.md</PackageReadmeFile>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="README-Nuget.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="MySql.Data" />
