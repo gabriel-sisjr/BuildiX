@@ -67,6 +67,8 @@ Buildix was called DynamicQueryBuilder until November 2026. The GitHub repositor
 
 [Getting started](docs/getting-started.md) shows how to try the library from a clone of the repository, register it and build queries. The [API reference](xref:Buildix.Builders.QueryBuilder) is generated from the source code.
 
+Notable changes are listed in the [changelog](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/CHANGELOG.md). Nothing has been released yet.
+
 ## 💡 Examples
 
 The repository's [examples](https://github.com/gabriel-sisjr/DynamicQueryBuilder/tree/develop/examples) folder has two projects. Both are part of `Buildix.sln` and reference the library project directly. See [examples/README.md](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/examples/README.md) for how to run them.

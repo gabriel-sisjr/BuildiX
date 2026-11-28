@@ -41,5 +41,6 @@ var sql = QueryBuilder.Create()
 
 - [Documentation](https://gabriel-sisjr.github.io/DynamicQueryBuilder/): getting started and the API reference
 - [Source code](https://github.com/gabriel-sisjr/DynamicQueryBuilder), including the known limitations in the README
+- [Changelog](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/CHANGELOG.md)
 - [Security policy](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md)
 - [License](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE): MIT

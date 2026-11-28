@@ -18,6 +18,27 @@
         <PackageIcon>logo-128-128.png</PackageIcon>
     </PropertyGroup>
 
+    <!--
+      Version: MinVer derives it from the latest "v"-prefixed git tag reachable from the
+      commit (v0.1.0-alpha gives 0.1.0-alpha); there is no version in any project file.
+      Between tags it appends the number of commits since the tag (0.1.0-alpha.3 is three
+      commits after v0.1.0-alpha); after a stable tag it bumps the patch (1.0.1-alpha.0.N).
+      With no tag at all the version is 0.1.0-alpha.0.<commits since the first commit>.
+      A shallow clone gives a wrong version without any warning, so every workflow that
+      builds the library checks out the full history (fetch-depth: 0).
+    -->
+    <PropertyGroup>
+        <MinVerTagPrefix>v</MinVerTagPrefix>
+        <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+        <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
+        <PackageReleaseNotes>https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/CHANGELOG.md</PackageReleaseNotes>
+    </PropertyGroup>
+
+    <!-- Only packable projects get MinVer: item conditions see the project's own IsPackable. -->
+    <ItemGroup Condition="'$(IsPackable)' == 'true'">
+        <PackageReference Include="MinVer" PrivateAssets="all" />
+    </ItemGroup>
+
     <!-- Symbols (a .snupkg next to the .nupkg) and package validation at pack time. -->
     <PropertyGroup>
         <IncludeSymbols>true</IncludeSymbols>

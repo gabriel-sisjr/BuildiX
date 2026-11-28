@@ -28,9 +28,12 @@ jobs:
     timeout-minutes: 15
 
     steps:
+      # Full history and tags: MinVer derives the version from them, and a shallow clone
+      # silently gives a wrong version.
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       # global.json pins the SDK that builds everything (newest 10.0.1xx patch), which

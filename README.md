@@ -192,6 +192,8 @@ Only `FROM` is checked against the map: the joined table, the column names and t
 
 The [documentation site](https://gabriel-sisjr.github.io/DynamicQueryBuilder/) has a getting-started guide and the API reference.
 
+Notable changes are listed in [CHANGELOG.md](CHANGELOG.md). Nothing has been released yet.
+
 ## 💡 Examples
 
 The [examples](examples/) folder has two projects. Both are part of `Buildix.sln` and reference the library project directly. See [examples/README.md](examples/README.md) for how to run them.

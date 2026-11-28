@@ -27,9 +27,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Full history and tags: docfx builds the library, whose version MinVer derives
+      # from them; a shallow clone silently gives a wrong version.
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       # global.json pins the SDK whose MSBuild docfx uses to load the library project.
