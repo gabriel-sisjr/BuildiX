@@ -17,7 +17,7 @@ The version comes from git tags, through [MinVer](https://github.com/adamralph/m
 | No tag in its history (today)                 | `0.1.0-alpha.0.<height>`   |
 
 - Tags are `v` followed by a [Semantic Versioning 2.0](https://semver.org/spec/v2.0.0.html) version. A tag without the `v` is ignored.
-- The height is the number of commits since the tag, or since the first commit when there is no tag. MinVer counts along the shortest path, so merge commits can make it smaller than `git rev-list --count`.
+- The height is the number of commits since the tag, or since the first commit when there is no tag. Where the history diverges, MinVer counts along the first path it follows, first parent first, so merge commits can make it smaller than `git rev-list --count`.
 - The assembly version is `<major>.0.0.0`, so `0.0.0.0` for every `0.x` release. The file version is `<major>.<minor>.<patch>.0`, and the informational version is the full version plus the commit.
 - MinVer needs the full history. In a shallow clone it gives a wrong version without any warning: a commit two commits after `v0.1.0` comes out as `0.1.0-alpha.0` instead of `0.1.1-alpha.0.2`, lower than the release before it. So every workflow that builds the library checks out with `fetch-depth: 0`.
 

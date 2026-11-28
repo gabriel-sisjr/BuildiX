@@ -33,7 +33,10 @@ Nothing has been released yet. The first release is planned as `0.1.0-alpha`, wi
 
 - The library is now called Buildix: package ID, assembly and root namespace (`Buildix.*` instead of `DynamicQueryBuilder.*`). Type and member names such as `DynamicQueryBuilderSettings` and `AddDynamicQueryBuilder` are unchanged for now. The `DynamicQueryBuilder` package on nuget.org is an unrelated project.
 - The license is MIT. It was an AGPL-3.0 notice with a separate commercial license.
-- Target frameworks: `net10.0` and `net8.0`, instead of `net9.0` and `net8.0`. Npgsql 10.0.4 and MySql.Data 26.10.0.
+- Target frameworks: `net10.0` and `net8.0`, instead of `net9.0` and `net8.0`. Npgsql 10.0.4 (was 9.0.3) and MySql.Data 26.10.0 (was 9.2.0).
+- Project and solution paths: `src/Buildix/Buildix.csproj`, `Buildix.sln` and `tests/Buildix.Tests`, instead of `src/DynamicQueryBuilder/DynamicQueryBuilder.csproj`, `DynamicQueryBuilder.sln` and `tests/DynamicQueryBuilderTests`. A `ProjectReference` to the old library path no longer builds: point it at `src/Buildix/Buildix.csproj`.
+- Building needs the .NET 10 SDK: `global.json` pins `10.0.101` (later 10.0.1xx patches are accepted), and every project compiles as C# 14.
+- Line endings are normalized to LF in the repository and in checkouts on every platform (`.gitattributes`).
 - The package version comes from git tags (`v0.1.0-alpha` gives `0.1.0-alpha`), following Semantic Versioning from `0.1.0-alpha`. Untagged builds are `0.1.0-alpha.0.<commits>`. It was a fixed `0.0.0.6`.
 - The README and the documentation describe what the code does today: pre-alpha status, no protection against SQL injection, and the known limitations.
 
@@ -42,6 +45,7 @@ Nothing has been released yet. The first release is planned as `0.1.0-alpha`, wi
 - `COMMERCIAL_LICENSE.md`.
 - The `build/*.sh` and `build/*.ps1` scripts. The examples reference the library project and build from a clean clone.
 - The unused `.gitversion.yml` and `changelog/` folder.
+- The Node tooling `commitizen`, `cz-conventional-changelog` and `standard-version`, and the pre-commit hook that ran `dotnet test` on every commit. Only husky and commitlint remain, for the commit message hook.
 
 ### Fixed
 

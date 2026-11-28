@@ -54,7 +54,10 @@ dotnet test Buildix.sln -c Release --no-build -- RunConfiguration.TreatNoTestsAs
 - **Build.** Every compiler, analyzer and NuGet warning is an error, and the .NET 10
   analyzers run in Recommended mode (`Directory.Build.props`). Fix the warning instead of
   suppressing it. A suppression is pointwise and justified: see
-  `src/Buildix/GlobalSuppressions.cs` and the tests section of `.editorconfig`.
+  `src/Buildix/GlobalSuppressions.cs`, the tests section of `.editorconfig` and the inline
+  `#pragma warning disable CA1304, CA1311` around `ToUpper` in
+  `src/Buildix/Builders/QueryBuilder.cs` (the culture-invariant fix changes the generated
+  SQL, so it waits for F2-06).
 - **Format.** `.editorconfig` defines whitespace, code style and naming rules.
   `dotnet format Buildix.sln` without `--verify-no-changes` fixes most of what the check
   reports.
@@ -110,6 +113,7 @@ it on every pull request to `develop`:
 
 ```bash
 dotnet tool restore
+dotnet restore
 dotnet docfx docfx.json --warningsAsErrors
 ```
 
@@ -188,8 +192,9 @@ Checks that run on every pull request:
 - `build` (Build and Deploy DocFX): the documentation site builds without warnings.
 - `Pack and validate` (Release): a rehearsal; the package packs and passes validation.
 
-Only `Build and test` is required by the repository rules, but a pull request is merged with
-every check green.
+Only `Build and test` is required by the repository rules today. `Lint commit messages` is
+planned to become required once its workflow is on the default branch. Either way, a pull
+request is merged with every check green.
 
 **Documentation is part of the change.** When a change affects names, behavior, commands or
 configuration, update in the same pull request every page it affects: `README.md`,
