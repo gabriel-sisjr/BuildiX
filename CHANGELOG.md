@@ -24,7 +24,7 @@ Nothing has been released yet. The first release is planned as `0.1.0-alpha`, wi
 ### Added
 
 - Package metadata: description, tags, a package readme, an icon and a symbol package (`.snupkg`) with Source Link. CI builds are deterministic.
-- Continuous integration on every pull request: build with warnings as errors and the recommended .NET analyzers, tests on `net10.0` and `net8.0`, a formatting check, commit message checks, CodeQL and Dependabot.
+- Continuous integration on every pull request: build with warnings as errors and the recommended .NET analyzers, tests on `net10.0` and `net8.0` with a coverage report and a minimum coverage, a formatting check, commit message checks, CodeQL and Dependabot.
 - A security policy (`SECURITY.md`) with private vulnerability reporting.
 - A contributing guide (`CONTRIBUTING.md`), a code of conduct (Contributor Covenant 2.0), issue forms for bug reports and feature requests, a pull request template and a code owners file.
 - A release workflow driven by version tags: it packs and validates the package on every pull request, and on a `v*` tag publishes it to nuget.org through trusted publishing and creates the GitHub release. The process is in `RELEASING.md`.

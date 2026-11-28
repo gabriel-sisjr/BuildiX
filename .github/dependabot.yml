@@ -16,7 +16,8 @@ version: 2
 updates:
   # The root solution references src, tests and examples. Every package version is
   # in Directory.Packages.props (central package management), and the same updater
-  # also reads the local tool manifest (.config/dotnet-tools.json, which pins docfx).
+  # also reads the local tool manifest (.config/dotnet-tools.json, which pins docfx,
+  # the package validator and ReportGenerator).
   - package-ecosystem: nuget
     directory: /
     schedule:

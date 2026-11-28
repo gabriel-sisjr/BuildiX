@@ -41,8 +41,8 @@ yourself before you push.
 
 ## Build, test and format
 
-These are the commands of the CI job `Build and test` (`.github/workflows/ci.yml`). Run them
-from the repository root:
+These are the commands of the CI job `Build and test` (`.github/workflows/ci.yml`), which also
+measures coverage (see [Coverage](#coverage)). Run them from the repository root:
 
 ```bash
 dotnet restore Buildix.sln
@@ -60,8 +60,6 @@ dotnet test Buildix.sln -c Release --no-build -- RunConfiguration.TreatNoTestsAs
   reports.
 - **Tests.** `tests/Buildix.Tests` runs on `net10.0` and `net8.0`, every framework the
   library targets. A change keeps both green.
-- **Coverage.** Add `--collect:"XPlat Code Coverage" --results-directory TestResults` to the
-  test command: each framework writes a `coverage.cobertura.xml` under `TestResults/`.
 
 Where the build settings live:
 
@@ -71,6 +69,41 @@ Where the build settings live:
 - `Directory.Packages.props`: every package version (central package management). A project
   file references a package without a version.
 - `.config/dotnet-tools.json`: the local .NET tools, restored with `dotnet tool restore`.
+
+### Coverage
+
+The job `Build and test` measures the test coverage of the library and fails when it falls
+below a minimum:
+
+| Coverage | Minimum | Measured when the minimum was set |
+| -------- | ------- | --------------------------------- |
+| Lines    | 75%     | 75.6% (196 of 259)                |
+| Branches | 66%     | 66.4% (83 of 125)                 |
+
+The coverage of `net10.0` and `net8.0` is merged into one report. The job summary of every run
+shows it, and the artifact `coverage-report` holds the HTML report.
+
+To run the same check locally, after the build:
+
+```bash
+rm -rf TestResults coverage
+dotnet test Buildix.sln -c Release --no-build \
+  --collect:"XPlat Code Coverage" --results-directory TestResults
+dotnet tool restore
+dotnet reportgenerator "-reports:TestResults/**/coverage.cobertura.xml" -targetdir:coverage \
+  "-reporttypes:MarkdownSummaryGithub;JsonSummary;HtmlInline" \
+  minimumCoverageThresholds:lineCoverage=75 minimumCoverageThresholds:branchCoverage=66
+```
+
+Then open `coverage/index.html`. Delete `TestResults/` before each run, as above: the report
+merges every coverage file it finds there, including those of older runs.
+
+The minimum is a ratchet. When a pull request raises the coverage, raise the minimum in
+`ci.yml` and in this table to the new values rounded down to an integer. Never lower it to let
+a change pass. The values must be integers, one argument per key, without a leading dash:
+ReportGenerator silently ignores `-minimumCoverageThresholds:...`.
+
+### Documentation site
 
 The documentation site is built with docfx. The workflow `.github/workflows/docfx.yml` builds
 it on every pull request to `develop`:

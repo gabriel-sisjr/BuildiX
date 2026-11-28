@@ -48,6 +48,9 @@ jobs:
       - name: Restore
         run: dotnet restore Buildix.sln
 
+      - name: Restore tools (versions pinned in .config/dotnet-tools.json)
+        run: dotnet tool restore
+
       - name: Check formatting
         # Whitespace, code style and naming rules from .editorconfig; fails on any change.
         run: dotnet format Buildix.sln --verify-no-changes --no-restore --verbosity normal
@@ -57,4 +60,45 @@ jobs:
 
       - name: Test
         # TreatNoTestsAsError: a run that discovers zero tests fails instead of passing.
-        run: dotnet test Buildix.sln -c Release --no-build --logger "console;verbosity=normal" -- RunConfiguration.TreatNoTestsAsError=true
+        # Coverlet writes one coverage.cobertura.xml per target framework under TestResults/.
+        run: >-
+          dotnet test Buildix.sln -c Release --no-build
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage" --results-directory TestResults
+          -- RunConfiguration.TreatNoTestsAsError=true
+
+      # Merges the coverage of every target framework and fails the job when line or branch
+      # coverage falls below the minimum. The minimum is a ratchet: it is the measured
+      # coverage rounded down to an integer (75.6% lines, 66.4% branches when it was set).
+      # Raise it when coverage rises; never lower it to make a change pass.
+      # The threshold arguments have no leading dash, one argument per key, integers only:
+      # ReportGenerator silently ignores "-minimumCoverageThresholds:...".
+      - name: Coverage
+        id: coverage
+        run: >-
+          dotnet reportgenerator
+          "-reports:TestResults/**/coverage.cobertura.xml"
+          -targetdir:coverage
+          "-reporttypes:MarkdownSummaryGithub;JsonSummary;HtmlInline"
+          minimumCoverageThresholds:lineCoverage=75
+          minimumCoverageThresholds:branchCoverage=66
+
+      # The summary is the coverage report of the pull request: Dependabot runs get a
+      # read-only token, so a pull request comment would fail on them. ReportGenerator
+      # writes the report even when the minimum fails, so these steps run in that case too.
+      - name: Coverage summary
+        if: always() && steps.coverage.outcome != 'skipped'
+        run: |
+          if [[ -f coverage/SummaryGithub.md ]]; then
+            cat coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No coverage report was generated."
+          fi
+
+      - name: Upload coverage report
+        if: always() && steps.coverage.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: warn
