@@ -6,7 +6,7 @@ Documento interno de planejamento, escrito em 24/11/2026.
 - **Como foi feito:** quatro auditorias independentes (código .NET, segurança e licença, testes/CI/docs, mercado), com os achados mais graves conferidos direto nos arquivos. Foram executados build, testes, cobertura e provas de conceito contra a DLL compilada.
 - **O que não foi possível:** não havia banco de dados disponível. O SQL de catálogo foi analisado por leitura; onde a conclusão depende do comportamento do servidor, o texto diz "inferido".
 - **Publicação:** desde o F0-06, o `docfx.json` publica só `index.md`, `toc.yml` e `docs/**`. Este arquivo fica no repositório e não vai para o GitHub Pages.
-- **Progresso:** Fase 0 concluída em 26/11/2026 (PR #8). Decisões D1 a D5 tomadas e registradas em `DECISIONS.md`.
+- **Progresso:** Fase 0 concluída em 26/11/2026 (PR #8). Fase 1 concluída em 28/11/2026 (PR #19), com o critério do F1-01 pendente por decisão do mantenedor (D6). Decisões D1 a D6 registradas em `DECISIONS.md`; o pacote passou a se chamar `Buildix`.
 
 ## 1. Resumo
 
@@ -213,7 +213,7 @@ Em qualquer opção: sai o selo contraditório, entra o texto integral e a licen
 | Fase | Objetivo                                  | Depende de     | Esforço     | Entrega                                  |
 | ---- | ----------------------------------------- | -------------- | ----------- | ---------------------------------------- |
 | 0    | Estancar e proteger (✅ concluída)         | nada           | 6 dias      | Repositório honesto e com CI de verdade  |
-| 1    | Fundação do repositório e do pacote       | D2, D3, D5     | 8 dias      | Pipeline de release ensaiado             |
+| 1    | Fundação do repositório e do pacote (✅ concluída) | D2, D3, D5 | 8 dias | Pipeline de release ensaiado      |
 | 2    | Núcleo novo: modelo, parâmetros, dialetos | D1, D4, Fase 1 | 21 dias     | `0.1.0-alpha` (só o núcleo)              |
 | 3    | Schema: introspecção e validação          | Fase 2         | 14 dias     | `0.2.0-alpha` (com os pacotes por banco) |
 | 4    | Cobertura de SQL                          | Fase 2         | 9 dias      | `0.3.0-beta`                             |
@@ -286,6 +286,8 @@ Apareceram durante a fase e ficam para fases seguintes:
 
 ### Fase 1: fundação do repositório e do pacote
 
+> **Status: ✅ concluída em 28/11/2026.** As mudanças de arquivo estão no PR #19, um commit por item. As de configuração (descrição, tópicos e homepage do repositório) foram aplicadas direto no GitHub. O critério do F1-01 fica pendente por decisão do mantenedor (D6). Os detalhes de cada item estão em "Status da Fase 1", logo após a tabela.
+
 Depende de D2, D3 e D5. Ao final, publicar é apertar um botão, mas nada é publicado ainda: o núcleo atual não deve ir para o NuGet.
 
 | ID    | Tipo           | Item                                                                                                                                                                           | Esf. | Depende      | Pronto quando                                                |
@@ -305,6 +307,41 @@ Depende de D2, D3 e D5. Ao final, publicar é apertar um botão, mas nada é pub
 | F1-13 | chore(ci)      | Cobertura no CI com limiar mínimo e relatório no PR                                                                                                                            | P    | F0-07        | Queda de cobertura reprova o PR                              |
 
 Total: 8 dias.
+
+#### Status da Fase 1
+
+Os 13 itens estão feitos, um commit por item no PR #19, mais dois commits de correção vindos da revisão (endurecimento do release e alinhamento das docs). No PR, todos os checks passaram: `Build and test`, `Pack and validate` (ensaio), `Lint commit messages`, CodeQL e o build do DocFX. Alguns critérios só ficam observáveis depois do merge na `develop`; isso está indicado no item.
+
+| ID    | Status | Observação |
+| ----- | ------ | ---------- |
+| F1-01 | ⚠️     | Modelo definido e registrado como D6: `develop` é a branch padrão e gera as pré-versões (alpha, beta, rc); `main` recebe só versões estáveis, por fast-forward até o commit que vira estável. O workflow de release exige tag de pré-versão na linha principal da `develop` e tag estável na da `main`. Por decisão do mantenedor, a `main` fica em `56d2844` até a primeira versão estável (F8-01), então o critério "`main` deixa de estar no primeiro commit" fica pendente como exceção aceita |
+| F1-02 | ✅     | Nome escolhido: `Buildix` (D2), no padrão do Coordix; `QueryForge` estava ocupado. Pacote, assembly, namespace raiz, projetos, solução e DocFX renomeados. O ensaio do PR #19 gerou `Buildix.0.1.0-alpha.0.23.nupkg`. O repositório no GitHub mantém o nome `DynamicQueryBuilder`. Os tipos que levam o nome antigo ficam até F2-15/F3-09. Reserva de prefixo e 2FA no nuget.org são pendências do mantenedor |
+| F1-03 | ✅     | Texto integral da MIT em `LICENSE`, um único selo, `PackageLicenseExpression` MIT e `COMMERCIAL_LICENSE.md` removido. Sem CLA (D3). O reconhecimento da licença pelo GitHub vale a partir do merge |
+| F1-04 | ✅     | `Directory.Build.props` (raiz e `src/`), gerenciamento central de pacotes, `global.json` (SDK 10.0.101, `latestPatch`), `LangVersion` 14.0 e manifesto de ferramentas (DocFX, validador de pacote, ReportGenerator). O Dependabot passou a atualizar o SDK. Nenhuma propriedade repetida entre projetos |
+| F1-05 | ✅     | `net10.0` e `net8.0`; Npgsql 9.0.3 → 10.0.4 (o 11 só tem alvo `net10.0`), MySql.Data 9.2.0 → 26.10.0, Microsoft.AspNetCore.OpenApi 10.0.15. Os 65 testes rodam em `net10.0` e `net8.0` no CI |
+| F1-06 | ✅     | Avisos como erro e `AnalysisLevel` 10.0-recommended. CA1305 corrigido. As supressões são pontuais: CA1707 e CA1716 por membro, até o F2-10; CA1304/CA1311 no `ToUpper`, porque corrigir muda o SQL gerado (F2-06); CA1707 desligado só nos testes. Comprovado que um aviso novo derruba o build |
+| F1-07 | ✅     | Metadados, README próprio do pacote, ícone no padrão visual do Coordix, `.snupkg`, `EnablePackageValidation` e build determinístico no CI. No PR #19, o validador de pacote (Meziantou) deu `IsValid: true` sem exclusões |
+| F1-08 | ✅     | MinVer 8 (prefixo `v`, mínimo 0.1, `alpha.0`): sem tag, a versão é `0.1.0-alpha.0.<altura>`; com a tag `v0.1.0-alpha`, `0.1.0-alpha` (comprovado em clone descartável). Saíram `<Version>`, `.gitversion.yml`, `changelog/` e `standard-version`. `CHANGELOG.md` na raiz. `fetch-depth: 0` em todo workflow que compila, porque em clone raso o MinVer dá versão errada sem avisar |
+| F1-09 | ✅     | `release.yml` faz pack, validação e notas do `CHANGELOG.md` em todo PR e em execução manual (o ensaio); publica por Trusted Publishing (OIDC) e cria o GitHub Release só em push de tag `v*`. O ensaio do PR #19 gerou o pacote, os símbolos e as notas, e o `Publish` foi pulado. A configuração no nuget.org e as proteções do GitHub estão em `RELEASING.md` e são do mantenedor |
+| F1-10 | ✅     | Ferramental Node reduzido a commitlint e husky; sem `dotnet test` no pre-commit. O workflow `Commit messages` valida o título do PR (com ` (#N)`) e todos os commits. Os commits do Dependabot ficam isentos pelo trailer, os títulos não. O critério vale a partir do merge e depois que "Lint commit messages" virar check obrigatório no ruleset |
+| F1-11 | ✅     | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.0), formulários de issue, template de PR e `CODEOWNERS`. Descrição, tópicos e homepage aplicados no GitHub em 28/11/2026. O perfil de comunidade só conta os arquivos da branch padrão, então fica completo a partir do merge |
+| F1-12 | ✅     | Regras de nomenclatura do `.editorconfig` que funcionam, `.gitattributes` (LF), `.gitignore` regenerado (`sql/` deixou de ser ignorada), sem BOM. `dotnet format --verify-no-changes` roda dentro de `Build and test` |
+| F1-13 | ✅     | Cobertura dentro de `Build and test`, com limiar de 75% das linhas e 66% dos ramos (medido: 75,6% e 66,4%), relatório no job summary do PR e artefato HTML. O limiar é um piso inteiro, que sobe a cada fase: uma queda que não cruze o piso passa. Não há comentário no PR porque o token dos PRs do Dependabot é só leitura |
+
+Pendências do mantenedor, fora do alcance do PR:
+
+- Depois do merge: tornar "Lint commit messages" um check obrigatório no ruleset "Protect default branch".
+- No nuget.org e no GitHub, nesta ordem (`RELEASING.md`): 2FA; pedido de reserva do prefixo `Buildix`; environment `nuget` só para tags `v*`, com revisor obrigatório e sem bypass de admin; ruleset para tags `v*`; ruleset na `main`; política de Trusted Publishing restrita ao environment e ao pacote `Buildix`; variável `NUGET_USER`.
+- Opcional: renomear o repositório para `Buildix`. Isso muda o endereço do site de documentação.
+
+Apareceram durante a fase e ficam para fases seguintes:
+
+- `DynamicQueryBuilderModule`, `DynamicQueryBuilderSettings`, `AddDynamicQueryBuilder` e o controller e a chave de configuração do exemplo ainda têm o nome antigo (F2-15, F3-09, F3-11).
+- O `xunit` 2.9.3 foi marcado como legado no nuget.org; a migração para `xunit.v3` e a saída do `Moq` sem uso ficam no F2-16.
+- O .NET 8 está fora de suporte desde 10/11/2026 e continua como alvo por D5. O SDK deve passar a avisar (NETSDK1138) para projetos executáveis em `net8.0`. A Microsoft não suporta oficialmente C# 14 em `net8.0`.
+- Npgsql 11 e Microsoft.AspNetCore.OpenApi 11 não têm alvo `net8.0`/`net10.0`: o Dependabot ignora esses majors. Versões por framework entram no F3-02.
+- Títulos "Bump" do Dependabot NuGet precisam ir para minúscula antes do merge.
+- Endurecimentos sugeridos pela revisão de segurança: `cooldown` no Dependabot, lock files do NuGet com restore travado e exigência de actions fixadas por SHA no repositório.
 
 ### Fase 2: núcleo novo
 
