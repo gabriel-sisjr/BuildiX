@@ -33,16 +33,14 @@ jobs:
         with:
           persist-credentials: false
 
-      # global.json pins the SDK that builds everything (newest 10.0.1xx patch). The
-      # 8.0 and 9.0 SDKs are installed only for their runtimes, which the net8.0 and
-      # net9.0 test runs need; global.json still selects the 10.0 SDK.
-      - name: Setup .NET (SDK from global.json, 8 & 9 runtimes)
+      # global.json pins the SDK that builds everything (newest 10.0.1xx patch), which
+      # also runs the net10.0 tests. The 8.0 SDK is installed only for its runtime, which
+      # the net8.0 test run needs; global.json still selects the 10.0 SDK.
+      - name: Setup .NET (SDK from global.json, 8 runtime)
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-          dotnet-version: |
-            8.0.x
-            9.0.x
+          dotnet-version: 8.0.x
 
       - name: Restore
         run: dotnet restore Buildix.sln

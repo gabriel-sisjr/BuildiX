@@ -88,7 +88,8 @@ A rewrite of the core is planned before the first release. It covers:
 - [ ] More documentation and complete examples
 - [ ] A first pre-release on NuGet, as `Buildix`
 - [ ] SQL Server support before 1.0
-- [ ] Target frameworks `net10.0` and `net8.0`, plus `netstandard2.0` for the core
+- [x] Target frameworks `net10.0` and `net8.0`
+- [ ] `netstandard2.0` as an additional target for the core
 
 ## 🤝 Contributing
 

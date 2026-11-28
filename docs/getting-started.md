@@ -12,7 +12,7 @@
 
 Buildix is not published on NuGet yet. Its old name was DynamicQueryBuilder, but the `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, so don't install it expecting this library.
 
-To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net8.0` and `net9.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `DynamicQueryBuilder`. From the folder that contains both the clone and your project:
+To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `DynamicQueryBuilder`. From the folder that contains both the clone and your project:
 
 ```bash
 git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git

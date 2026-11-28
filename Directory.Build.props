@@ -9,9 +9,9 @@
     <!-- Target frameworks, defined once and referenced by the project files. -->
     <PropertyGroup>
         <!-- The library and its tests (the tests run on every framework the library targets). -->
-        <BuildixLibraryTargetFrameworks>net9.0;net8.0</BuildixLibraryTargetFrameworks>
+        <BuildixLibraryTargetFrameworks>net10.0;net8.0</BuildixLibraryTargetFrameworks>
         <!-- The example applications. -->
-        <BuildixAppTargetFramework>net9.0</BuildixAppTargetFramework>
+        <BuildixAppTargetFramework>net10.0</BuildixAppTargetFramework>
     </PropertyGroup>
 
     <!-- Language and compiler. -->
