@@ -52,3 +52,22 @@ Tomadas em 26/11/2026 pelo mantenedor.
 - O alvo `netstandard2.0` precisa entrar no núcleo novo antes do `0.9.0-rc`, quando a API congela (F6-07). Ele restringe recursos de linguagem e exige polyfills.
 - O item sai da lista "Depois da 1.0" (seção 5.3). O custo não está estimado no cronograma.
 - `netstandard2.0` vale só para o núcleo. Os pacotes de provedor seguem os alvos dos drivers (F3-02); o Npgsql 11, por exemplo, só tem alvo `net10.0`.
+
+## D6. Modelo de branches e releases
+
+Tomada em 26/11/2026 pelo mantenedor.
+
+**Decisão:** duas branches de longa duração.
+
+- `develop` é a branch padrão e de integração. Toda mudança entra nela por pull request. As pré-versões (`alpha`, `beta`, `rc`) são marcadas com tag em commits da `develop`.
+- `main` é a branch de produção e só recebe versões estáveis. Ela avança por fast-forward até o commit da `develop` que vira versão estável, e esse commit recebe a tag estável.
+- O site de documentação continua sendo publicado a partir da `develop`.
+
+**Por quê:** com uma única branch de integração, todo PR segue o mesmo caminho e a `develop` já é o que a branch padrão mostra a quem chega ao repositório. A `main` passa a ter um significado só: o último estável. Como ela só avança por fast-forward, nunca recebe commits próprios nem diverge da `develop`.
+
+**Consequência:**
+
+- A `main` fica em `56d2844` (o primeiro commit) até a primeira versão estável, a 1.0 (F8-01). É uma decisão, não um esquecimento: o critério de pronto do F1-01 ("`main` deixa de estar no primeiro commit ou deixa de existir") fica pendente como exceção aceita.
+- A versão do pacote vem da tag (F1-08).
+- O workflow de release (F1-09) só aceita tag de pré-versão em commit da `develop` e tag estável em commit da `main`.
+- CI e CodeQL já rodam nas duas branches. O deploy da documentação continua na `develop` e é revisto junto com a primeira versão estável.

@@ -1,12 +1,15 @@
 name: Build and Deploy DocFX
 
+# develop publishes the docs (branch model: DECISIONS.md, D6). main only receives
+# stable releases and stays at its first commit until 1.0; revisit the publishing
+# branch with the first stable release.
 on:
   push:
     branches:
-      - develop # TODO: Change to main in the future.
+      - develop
   pull_request:
     branches:
-      - develop # TODO: Change to main in the future.
+      - develop
 
 permissions:
   contents: read
@@ -54,9 +57,8 @@ jobs:
           path: _site
 
   deploy:
-    # develop is the publishing branch: only a push to it deploys. Pull requests
-    # still build the docs above as validation, but never publish.
-    # Revisited in F1-01 (branch model).
+    # develop is the publishing branch (D6): only a push to it deploys. Pull
+    # requests still build the docs above as validation, but never publish.
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     needs: build
     runs-on: ubuntu-latest
