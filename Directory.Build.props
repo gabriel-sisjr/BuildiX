@@ -22,6 +22,18 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <!-- Quality gate: any compiler, analyzer or NuGet warning fails the build. -->
+    <PropertyGroup>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!--
+          The .NET 10 rule set in Recommended mode, pinned: "latest" depends on the SDK patch
+          (it means 9.0 on SDK 10.0.101), and without a value each target framework would get
+          its own level (8.0 rules for net8.0). Suppressions are pointwise: see
+          src/Buildix/GlobalSuppressions.cs and the tests section of .editorconfig.
+        -->
+        <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    </PropertyGroup>
+
     <!-- Packaging. Nothing is packed unless its project opts in with IsPackable=true. -->
     <PropertyGroup>
         <IsPackable>false</IsPackable>

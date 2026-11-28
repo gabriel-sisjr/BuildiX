@@ -127,3 +127,8 @@ dotnet_naming_rule.parameters_and_locals_should_be_camel_case.severity = warning
 
 # Duplicate enum values are an error.
 dotnet_diagnostic.CA1069.severity = error
+
+# Test code. Test method names use underscores to separate their parts (for example
+# GetDatabaseConnection_WhenMySQL_ReturnsMySqlConnection), so CA1707 does not apply here.
+[tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = none

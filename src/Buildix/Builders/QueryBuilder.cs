@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Buildix.Interfaces.Builders;
 using Buildix.Models.Enums.SqlOperators;
@@ -27,7 +28,11 @@ public partial class QueryBuilder : IQueryBuilderSetup, IQueryBuilder
     /// <inheritdoc />
     public IQueryBuilder FromTable(string table)
     {
+        // Upper-casing with the current culture is a known defect (for example, "i" becomes
+        // "İ" under tr-TR). Changing it changes the generated SQL, so it is fixed in F2-06.
+#pragma warning disable CA1304, CA1311 // Specify CultureInfo / Specify a culture
         _table = table.ToUpper();
+#pragma warning restore CA1304, CA1311
         return this;
     }
 
@@ -96,7 +101,7 @@ public partial class QueryBuilder : IQueryBuilderSetup, IQueryBuilder
         var sql = new StringBuilder();
         sql.Append("SELECT ");
         sql.Append(_columns.Count != 0 ? string.Join(", ", _columns) : "*");
-        sql.Append($" FROM {_table}");
+        sql.Append(CultureInfo.InvariantCulture, $" FROM {_table}");
 
         if (_joins.Count != 0)
             sql.Append(" " + string.Join(" ", _joins));
@@ -108,7 +113,7 @@ public partial class QueryBuilder : IQueryBuilderSetup, IQueryBuilder
             sql.Append(_filters[0].Condition);
             // Append each subsequent filter with its join operator.
             foreach (FilterClause filter in _filters.Skip(1))
-                sql.Append($" {filter.JoinOperator} {filter.Condition}");
+                sql.Append(CultureInfo.InvariantCulture, $" {filter.JoinOperator} {filter.Condition}");
         }
 
         if (_groups.Count != 0)
@@ -118,7 +123,7 @@ public partial class QueryBuilder : IQueryBuilderSetup, IQueryBuilder
             sql.Append(" ORDER BY " + string.Join(", ", _orders));
 
         if (_limit is not (null or 0))
-            sql.Append($" LIMIT {_limit}");
+            sql.Append(CultureInfo.InvariantCulture, $" LIMIT {_limit}");
 
         return sql.ToString();
     }
@@ -151,7 +156,7 @@ public partial class QueryBuilder : IQueryBuilderSetup, IQueryBuilder
             foreach (FilterClause filter in _filters.Skip(1))
             {
                 sql.AppendLine();
-                sql.Append($"  {filter.JoinOperator} {filter.Condition}");
+                sql.Append(CultureInfo.InvariantCulture, $"  {filter.JoinOperator} {filter.Condition}");
             }
         }
 
