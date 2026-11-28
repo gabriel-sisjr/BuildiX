@@ -5,10 +5,13 @@
 # devDependencies: "chore(deps-dev): bump ..."). commitlint's subject-case rule
 # rejects "Bump", and two things can produce it:
 # - the NuGet updater ignores `include: scope` and always writes "Bump", so its
-#   scope lives in the prefix and its titles need a lowercase "bump" when
-#   squash-merging;
+#   scope lives in the prefix;
 # - the npm and Actions updaters copy the casing of the last Dependabot commit
-#   on the default branch, so one squash-merged "Bump" switches them to "Bump".
+#   on the default branch, so one merged "Bump" switches them to "Bump".
+# commitlint.config.js skips Dependabot's own "Bump" commits (header plus its
+# Signed-off-by line), but the "Commit messages" workflow still checks the PR
+# title, which becomes the merge (or squash) commit header: lowercase "Bump" in
+# the title before merging.
 version: 2
 updates:
   # The root solution references src, tests and examples, and the same updater

@@ -1,0 +1,59 @@
+# Checks the commit convention (commitlint.config.js) on every pull request:
+# - the PR title, exactly as it lands on the default branch: GitHub uses it, with
+#   " (#N)" appended, as the header of the merge (or squash) commit;
+# - every commit of the PR, because a merge commit brings them all into the
+#   default branch.
+# The PR description becomes the body of the merge commit, so keep its lines at
+# 100 characters or less when merging (body-max-line-length).
+#
+# This workflow does not change the ruleset. Making "Lint commit messages" a
+# required check is a maintainer step after this file reaches the default branch:
+# pull requests opened before that (such as open Dependabot PRs) never report it.
+name: Commit messages
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    # Job names must stay unique across all workflows.
+    name: Lint commit messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # commitlint --from/--to needs the merge base of the PR, so fetch all history.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Install commitlint
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      - name: Lint PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: printf '%s (#%s)\n' "$PR_TITLE" "$PR_NUMBER" | yarn --silent commitlint --verbose
+
+      - name: Lint PR commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: yarn --silent commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
