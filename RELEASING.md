@@ -39,7 +39,8 @@ The version comes from git tags, through [MinVer](https://github.com/adamralph/m
 4. Reads the version from the package file name.
 5. On a release run only, checks the tag (`.github/scripts/check-release-tag.sh`):
    - the tag is `v` followed by the package version;
-   - a pre-release (a version with `-`) is tagged on a commit of `develop`, and a stable version on a commit of `main` (DECISIONS.md, D6).
+   - the tag points at the commit that was built (`HEAD`);
+   - a pre-release (a version with `-`) is tagged on a commit of the first-parent history of `develop`, and a stable version on one of `main` (DECISIONS.md, D6). The first-parent history holds the commits the branch itself moved to, such as the merge commit of each pull request, which passed the required checks. A commit of a merged feature branch is in the history of `develop` too, but never passed them on its own, so its tag is refused.
 6. Extracts the release notes from `CHANGELOG.md` (`.github/scripts/release-notes.sh`): on a release run, the section of the version, which must exist and have entries; on a rehearsal, `[Unreleased]`, which may be empty. The notes also go to the job summary.
 7. Uploads the artifact `release`: `packages/` (`.nupkg` and `.snupkg`) and `release-notes.md`.
 
@@ -55,17 +56,29 @@ The version comes from git tags, through [MinVer](https://github.com/adamralph/m
 
 These steps are done by the maintainer on nuget.org and in the GitHub settings. Nothing in the repository does them, and the first release fails until they are done.
 
+**The GitHub protection is mandatory, and it comes before the trusted publishing policy.** The policy checks only the repository owner, the repository, the workflow file name and the environment of the run that asks for a key. The `if:` of the `Publish` job and the checks of `check-release-tag.sh` live in files that anyone with push access can change on a branch, so they do not protect the policy. What protects it is the environment `nuget` and the rulesets below, which only a repository administrator can change, in the settings. Do steps 3 to 5 before step 6, so the policy never exists without them.
+
 1. **Two-factor authentication on nuget.org.** nuget.org requires it on every account; it is set on the Microsoft account used to sign in.
 2. **Reserve the `Buildix` prefix.** Send an email to account@nuget.org with the nuget.org owner name and the prefix `Buildix` ([ID prefix reservation](https://learn.microsoft.com/en-us/nuget/nuget-org/id-prefix-reservation)). Once reserved, packages whose ID starts with the prefix are accepted only from its owner.
-3. **Trusted publishing policy on nuget.org.** Click your user name, then Trusted Publishing, and add a policy ([docs](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing)):
+3. **Environment `nuget`.** In Settings, Environments, create `nuget` before any release run: a run creates a missing environment without protection rules.
+   - **Deployment branches and tags:** Selected branches and tags, with a single rule of type Tag and pattern `v*`. Add no branch rule: a branch rule `v*` would match branches such as `v1`, and a run on that branch could then deploy.
+   - **Required reviewers:** yourself, so every publish waits for your approval. As the only reviewer, leave "Prevent self-review" off, or you cannot approve your own release.
+   - **Allow administrators to bypass configured protection rules:** off, so the review also applies to administrators.
+4. **Tag ruleset for `v*`.** In Settings, Rules, Rulesets, New tag ruleset: active, targeting the tags `refs/tags/v*` (pattern `v*`), with the rules Restrict creations, Restrict updates and Restrict deletions, and only the maintainer in the bypass list (the Repository admin role, in a personal repository). Only the maintainer can then create, move or delete a version tag.
+5. **Ruleset for `main`.** A branch ruleset targeting `main`, with Restrict deletions and Block force pushes. A stable tag must be on the first-parent history of `origin/main`, so `main` must not be deleted or rewritten. `develop` is protected by its own ruleset (DECISIONS.md, D6).
+6. **Trusted publishing policy on nuget.org.** Only after steps 3 to 5. Click your user name, then Trusted Publishing, and add a policy ([docs](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing)):
    - Repository Owner: `gabriel-sisjr`
    - Repository: `DynamicQueryBuilder`
    - Workflow File: `release.yml` (the file name only)
-   - Environment: `nuget`
+   - Environment: `nuget`. Required here: without it, any job of `release.yml` could get a key, whatever its environment.
 
-   The policy's scopes must allow publishing a new package, because `Buildix` does not exist on nuget.org yet, and new versions of it.
-4. **Repository variable `NUGET_USER`.** In Settings, Secrets and variables, Actions, Variables: the nuget.org profile name (user name) of the account that created the policy, not its email address.
-5. **Environment `nuget`.** In Settings, Environments. A run creates it without protection rules if it does not exist, so create it first. Optional: add yourself as a required reviewer, so every publish waits for your approval, and limit its deployment branches and tags to the tag pattern `v*`.
+   A policy applies to every package of its owner unless its scopes say otherwise, so limit its package scope to `Buildix` and `Buildix.*`: it must not be able to publish the owner's other packages. The scopes must allow publishing a new package, because `Buildix` does not exist on nuget.org yet, and new versions of it.
+7. **Repository variable `NUGET_USER`.** In Settings, Secrets and variables, Actions, Variables: the nuget.org profile name (user name) of the account that created the policy, not its email address.
+
+Optional hardening:
+
+- In Settings, Actions, General, require actions to be pinned to a full-length commit SHA, and allow only the actions the workflows use: `actions/checkout`, `actions/setup-dotnet`, `actions/setup-node`, `actions/upload-artifact`, `actions/download-artifact`, `github/codeql-action`, `JamesIves/github-pages-deploy-action` and `NuGet/login`. The workflows already pin every action by SHA; the setting makes GitHub refuse a workflow that does not.
+- Add a `cooldown` to `.github/dependabot.yml`, so Dependabot proposes a new version of an action or a package only some days after its release, when a compromised release has usually been found and pulled.
 
 ## Rehearsal
 
@@ -98,7 +111,7 @@ Pre-releases are tagged on `develop`.
    git push origin v0.1.0-alpha
    ```
 
-4. Follow the `Release` run. If the environment has a required reviewer, approve the `Publish` job. Then check the package on nuget.org (validation and indexing can take a while) and the GitHub release.
+4. Follow the `Release` run and approve the `Publish` job (the environment `nuget` requires your review). Then check the package on nuget.org (validation and indexing can take a while) and the GitHub release.
 
 ## Cutting a stable release
 
@@ -122,6 +135,6 @@ Stable versions are tagged on `main`, which only moves by fast-forward to the `d
 ## When something fails
 
 - **Pack and validate fails on a tag:** nothing was published. Fix the cause in a pull request, delete the tag (`git push origin :refs/tags/v0.1.0-alpha` and `git tag -d v0.1.0-alpha`), and tag again.
-- **Publish fails at the login:** check `NUGET_USER`, the policy fields (owner, repository, workflow file, environment) and the environment name, then re-run the failed job.
+- **Publish fails at the login:** check `NUGET_USER`, the policy fields (owner, repository, workflow file, environment), its package scope and the environment name, then re-run the failed job.
 - **The push succeeded but the GitHub release was not created:** re-run the `Publish` job; `--skip-duplicate` skips the version that is already on nuget.org.
 - **A bad version was published:** a version on nuget.org cannot be replaced or deleted, only unlisted. Publish a fixed version, unlist the bad one, and mark it in `CHANGELOG.md` as `## [x.y.z] - YYYY-MM-DD [YANKED]`.

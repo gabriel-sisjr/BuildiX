@@ -5,9 +5,11 @@
 #
 # <section> is a version ("0.1.0-alpha") or "Unreleased". It is matched literally,
 # not as a pattern, against the start of a heading "## [<section>]"; anything may
-# follow the bracket (" - 2027-01-31"). The body ends at the next "## " heading or at
-# the link reference definitions ("[x]: url") at the bottom of the file. Leading and
-# trailing blank lines are dropped.
+# follow the bracket (" - 2027-01-31"). The body ends at the next "## " heading, so a
+# body line such as "[note]: text" stays in it. Only the last section of the file is
+# followed by the link reference definitions ("[x]: url") at the bottom: for that
+# section, the lines at its end that are link reference definitions or blank are
+# dropped. Leading and trailing blank lines are dropped.
 #
 # Exit status: 0 when the section exists (its body may be empty), 1 when it does
 # not, 2 on a usage error. Used by .github/workflows/release.yml.
@@ -27,15 +29,18 @@ if [[ ! -f "$changelog" ]]; then
 fi
 
 awk -v heading="## [$section]" '
-  found && (/^## / || /^\[[^]]+\]: /) { exit }
+  found && /^## / { next_heading = 1; exit }
   found { lines[++n] = $0; next }
   index($0, heading) == 1 { found = 1 }
   END {
     if (!found) exit 1
-    first = 1
-    while (first <= n && lines[first] ~ /^[[:space:]]*$/) first++
     last = n
-    while (last >= first && lines[last] ~ /^[[:space:]]*$/) last--
+    # The last section runs to the end of the file, link reference definitions included.
+    if (!next_heading)
+      while (last >= 1 && (lines[last] ~ /^[[:space:]]*$/ || lines[last] ~ /^\[[^]]+\]: /)) last--
+    while (last >= 1 && lines[last] ~ /^[[:space:]]*$/) last--
+    first = 1
+    while (first <= last && lines[first] ~ /^[[:space:]]*$/) first++
     for (i = first; i <= last; i++) print lines[i]
   }
 ' "$changelog"
