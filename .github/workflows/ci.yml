@@ -43,6 +43,10 @@ jobs:
       - name: Restore
         run: dotnet restore DynamicQueryBuilder.sln
 
+      - name: Check formatting
+        # Whitespace, code style and naming rules from .editorconfig; fails on any change.
+        run: dotnet format DynamicQueryBuilder.sln --verify-no-changes --no-restore --verbosity normal
+
       - name: Build
         run: dotnet build DynamicQueryBuilder.sln -c Release --no-restore
 

@@ -1,6 +1,8 @@
 # EditorConfig for a C# project
+# `dotnet format --verify-no-changes` in CI enforces whitespace, code style and the
+# naming rules below at their declared severity (suggestion is not enforced).
 
-# Defines the default character set for text files
+# Top-most EditorConfig file
 root = true
 
 # General rules for all files
@@ -10,17 +12,16 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+# JSON and YAML files
+[*.{json,yml,yaml}]
+indent_style = space
+indent_size = 2
+
 # Rules for C# files
 [*.cs]
 indent_style = space
 indent_size = 4
 tab_width = 4
-dotnet_naming_rule.private_members.style = camel_case
-dotnet_naming_rule.private_members.severity = warning
-dotnet_naming_rule.private_members.symbols = private_fields
-dotnet_naming_symbols.private_fields.applicable_kinds = field
-dotnet_naming_symbols.private_fields.applicable_accessibilities = private
-dotnet_naming_symbols.private_fields.required_modifiers =
 dotnet_style_prefer_auto_properties = true:suggestion
 dotnet_style_qualification_for_field = false:suggestion
 dotnet_style_qualification_for_property = false:suggestion
@@ -59,13 +60,70 @@ csharp_space_around_binary_operators = before_and_after
 csharp_indent_block_contents = true
 csharp_indent_braces = false
 
-# Enforce uppercase naming for enums
-dotnet_naming_rule.enum_names.style = uppercase
-dotnet_naming_rule.enum_names.severity = error
-dotnet_naming_rule.enum_names.symbols = enums
+# Naming rules (IDE1006). Each rule names a symbol group and a style defined below.
+# Enum member names are not covered here: IDE1006 never analyzes enum members. CA1707
+# reports their underscores, and they are renamed in F2-10.
 
-dotnet_naming_symbols.enums.applicable_kinds = enum_member
-dotnet_naming_symbols.enums.applicable_accessibilities = public, internal, private, protected
-dotnet_naming_symbols.enums.required_modifiers =
+# Styles
+dotnet_naming_style.pascal_case.capitalization = pascal_case
 
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+
+dotnet_naming_style.interface_prefix_pascal_case.capitalization = pascal_case
+dotnet_naming_style.interface_prefix_pascal_case.required_prefix = I
+
+dotnet_naming_style.type_parameter_prefix_pascal_case.capitalization = pascal_case
+dotnet_naming_style.type_parameter_prefix_pascal_case.required_prefix = T
+
+# Symbol groups
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+dotnet_naming_symbols.type_parameters.applicable_accessibilities = *
+
+dotnet_naming_symbols.types_and_members.applicable_kinds = namespace, class, struct, enum, delegate, method, local_function, property, event
+dotnet_naming_symbols.types_and_members.applicable_accessibilities = *
+
+# Constant fields (more specific than the field group below because of the const modifier).
+# Local constants are locals: camelCase.
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_symbols.private_internal_fields.applicable_kinds = field
+dotnet_naming_symbols.private_internal_fields.applicable_accessibilities = private, internal
+
+dotnet_naming_symbols.parameters_and_locals.applicable_kinds = parameter, local
+dotnet_naming_symbols.parameters_and_locals.applicable_accessibilities = *
+
+# Rules
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.style = interface_prefix_pascal_case
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.severity = warning
+
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.symbols = type_parameters
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.style = type_parameter_prefix_pascal_case
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.severity = warning
+
+dotnet_naming_rule.types_and_members_should_be_pascal_case.symbols = types_and_members
+dotnet_naming_rule.types_and_members_should_be_pascal_case.style = pascal_case
+dotnet_naming_rule.types_and_members_should_be_pascal_case.severity = warning
+
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case
+dotnet_naming_rule.constants_should_be_pascal_case.severity = warning
+
+dotnet_naming_rule.private_internal_fields_should_be_underscore_camel_case.symbols = private_internal_fields
+dotnet_naming_rule.private_internal_fields_should_be_underscore_camel_case.style = underscore_camel_case
+dotnet_naming_rule.private_internal_fields_should_be_underscore_camel_case.severity = warning
+
+dotnet_naming_rule.parameters_and_locals_should_be_camel_case.symbols = parameters_and_locals
+dotnet_naming_rule.parameters_and_locals_should_be_camel_case.style = camel_case
+dotnet_naming_rule.parameters_and_locals_should_be_camel_case.severity = warning
+
+# Duplicate enum values are an error.
 dotnet_diagnostic.CA1069.severity = error

@@ -1,0 +1,13 @@
+# Store text with LF line endings in the repository and check it out with LF on
+# every platform (.editorconfig sets end_of_line = lf).
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion and no textual diff.
+*.png binary
+*.jpg binary
+*.ico binary
+*.snk binary
+*.dll binary
+*.pdb binary
+*.nupkg binary
+*.snupkg binary
