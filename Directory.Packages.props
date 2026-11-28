@@ -1,0 +1,32 @@
+<Project>
+
+    <!--
+      Central Package Management: every package version is declared here, once.
+      Project files reference packages without a Version attribute.
+    -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <!-- Library (src/Buildix). -->
+    <ItemGroup>
+        <PackageVersion Include="MySql.Data" Version="9.2.0" />
+        <PackageVersion Include="Npgsql" Version="9.0.3" />
+    </ItemGroup>
+
+    <!-- Tests (tests/Buildix.Tests). -->
+    <ItemGroup>
+        <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+        <PackageVersion Include="Moq" Version="4.21.0" />
+        <PackageVersion Include="Shouldly" Version="4.3.0" />
+        <PackageVersion Include="xunit" Version="2.9.3" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    </ItemGroup>
+
+    <!-- Examples (examples/). -->
+    <ItemGroup>
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.2" />
+    </ItemGroup>
+
+</Project>

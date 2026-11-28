@@ -45,8 +45,10 @@ use it yet.
 
 ## Prerequisites
 
-- .NET SDK 9.0 or later. The examples target `net9.0`. Building the whole solution also builds the library and
-  the tests for `net8.0` and `net9.0`, and running the `net8.0` tests also needs the .NET 8 runtime.
+- The .NET 10 SDK. `global.json` at the repository root pins version 10.0.101 and accepts any later 10.0.1xx
+  patch. The examples target `net9.0`, so running them needs the .NET 9 runtime. Building the whole solution also
+  builds the library and the tests for `net8.0` and `net9.0`, and running the tests needs the .NET 8 and .NET 9
+  runtimes.
 - For `ClientWebAPI`, a PostgreSQL server you can connect to.
 
 ## Configure the connection string

@@ -14,7 +14,8 @@
 # the title before merging.
 version: 2
 updates:
-  # The root solution references src, tests and examples, and the same updater
+  # The root solution references src, tests and examples. Every package version is
+  # in Directory.Packages.props (central package management), and the same updater
   # also reads the local tool manifest (.config/dotnet-tools.json, which pins docfx).
   - package-ecosystem: nuget
     directory: /
@@ -31,6 +32,18 @@ updates:
         update-types:
           - minor
           - patch
+
+  # The .NET SDK pinned in global.json. A bump raises the minimum SDK every machine
+  # must have installed (rollForward latestPatch accepts only that version or a later
+  # patch of the same feature band), so check the new version is available locally
+  # before merging.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
 
   # Commit tooling only (commitlint, husky); nothing here ships with the library.
   - package-ecosystem: npm

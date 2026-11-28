@@ -1,22 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <TargetFrameworks>$(BuildixLibraryTargetFrameworks)</TargetFrameworks>
+        <IsPackable>true</IsPackable>
         <Version>0.0.0.6</Version>
         <PackageId>Buildix</PackageId>
         <Title>Buildix</Title>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <Authors>Gabriel Santana</Authors>
-        <RepositoryUrl>https://github.com/gabriel-sisjr/DynamicQueryBuilder</RepositoryUrl>
-        <TargetFrameworks>net9.0;net8.0</TargetFrameworks>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="MySql.Data" Version="9.2.0"/>
-        <PackageReference Include="Npgsql" Version="9.0.3"/>
+        <PackageReference Include="MySql.Data" />
+        <PackageReference Include="Npgsql" />
     </ItemGroup>
-
 
 </Project>

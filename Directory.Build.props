@@ -1,0 +1,33 @@
+<Project>
+
+    <!--
+      Settings shared by every project in the repository (library, tests, examples).
+      A project file keeps only what is specific to it. Package versions live in
+      Directory.Packages.props; the SDK version lives in global.json.
+    -->
+
+    <!-- Target frameworks, defined once and referenced by the project files. -->
+    <PropertyGroup>
+        <!-- The library and its tests (the tests run on every framework the library targets). -->
+        <BuildixLibraryTargetFrameworks>net9.0;net8.0</BuildixLibraryTargetFrameworks>
+        <!-- The example applications. -->
+        <BuildixAppTargetFramework>net9.0</BuildixAppTargetFramework>
+    </PropertyGroup>
+
+    <!-- Language and compiler. -->
+    <PropertyGroup>
+        <!-- Pinned instead of the per-framework default, so every target compiles the same C#. -->
+        <LangVersion>14.0</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <!-- Packaging. Nothing is packed unless its project opts in with IsPackable=true. -->
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <Authors>Gabriel Santana</Authors>
+        <Copyright>Copyright (c) 2025 Gabriel Santana</Copyright>
+        <RepositoryUrl>https://github.com/gabriel-sisjr/DynamicQueryBuilder</RepositoryUrl>
+    </PropertyGroup>
+
+</Project>
