@@ -192,7 +192,7 @@ Only `FROM` is checked against the map: the joined table, the column names and t
 
 The [documentation site](https://gabriel-sisjr.github.io/DynamicQueryBuilder/) has a getting-started guide and the API reference.
 
-Notable changes are listed in [CHANGELOG.md](CHANGELOG.md). Nothing has been released yet.
+Notable changes are listed in [CHANGELOG.md](CHANGELOG.md). Nothing has been released yet; [RELEASING.md](RELEASING.md) describes how releases will be made.
 
 ## 💡 Examples
 
