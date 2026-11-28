@@ -4,8 +4,7 @@ _layout: landing
 
 # Buildix
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE)
-[![License](https://img.shields.io/badge/License-AGPL-blue.svg)](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE)
 
 A .NET library for building SQL `SELECT` statements with a fluent API, plus a reader that lists the tables and columns of a database.
 
@@ -97,10 +96,7 @@ Contributions are welcome! Please feel free to submit a Pull Request. For major 
 
 ## 📝 License
 
-This project is licensed under:
-
-- **AGPL-3.0** license for open-source and personal projects
-- **Commercial License** for commercial use (Contact gabriel.sistemasjr@gmail.com for details)
+MIT, see [LICENSE](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE).
 
 ## 💬 Support
 
