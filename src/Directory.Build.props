@@ -11,7 +11,7 @@
 
     <!-- Package metadata. -->
     <PropertyGroup>
-        <PackageProjectUrl>https://gabriel-sisjr.github.io/DynamicQueryBuilder/</PackageProjectUrl>
+        <PackageProjectUrl>https://gabriel-sisjr.github.io/BuildiX/</PackageProjectUrl>
         <RepositoryType>git</RepositoryType>
         <!-- Puts the repository URL and the commit in the nuspec (Source Link itself is built into the SDK). -->
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -31,7 +31,7 @@
         <MinVerTagPrefix>v</MinVerTagPrefix>
         <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
         <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
-        <PackageReleaseNotes>https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/CHANGELOG.md</PackageReleaseNotes>
+        <PackageReleaseNotes>https://github.com/gabriel-sisjr/BuildiX/blob/develop/CHANGELOG.md</PackageReleaseNotes>
     </PropertyGroup>
 
     <!-- Only packable projects get MinVer: item conditions see the project's own IsPackable. -->

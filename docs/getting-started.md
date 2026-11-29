@@ -5,25 +5,25 @@
 >
 > - **Not on NuGet.** Buildix isn't published yet. The `DynamicQueryBuilder` package on nuget.org is an unrelated project, not an older version of this library.
 > - **The API will change.** A rewrite is planned, and nothing here is stable.
-> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md).
+> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/BuildiX/blob/develop/SECURITY.md).
 > - **Almost no validation.** The only check on names is that the upper-cased `FROM` table is a key of the map passed to `Setup`. The column lists in that map are never read, and columns, joined tables, conditions and values aren't checked.
 
 ## 📦 Installation
 
 Buildix is not published on NuGet yet. Its old name was DynamicQueryBuilder, but the `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, so don't install it expecting this library.
 
-To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `DynamicQueryBuilder`. From the folder that contains both the clone and your project:
+To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `BuildiX`. From the folder that contains both the clone and your project:
 
 ```bash
-git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git
-dotnet add YourApp/YourApp.csproj reference DynamicQueryBuilder/src/Buildix/Buildix.csproj
+git clone https://github.com/gabriel-sisjr/BuildiX.git
+dotnet add YourApp/YourApp.csproj reference BuildiX/src/Buildix/Buildix.csproj
 ```
 
 Or add the reference to your project file yourself:
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../DynamicQueryBuilder/src/Buildix/Buildix.csproj" />
+  <ProjectReference Include="../BuildiX/src/Buildix/Buildix.csproj" />
 </ItemGroup>
 ```
 

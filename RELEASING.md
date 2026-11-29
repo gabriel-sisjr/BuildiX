@@ -68,7 +68,7 @@ These steps are done by the maintainer on nuget.org and in the GitHub settings. 
 5. **Ruleset for `main`.** A branch ruleset targeting `main`, with Restrict deletions and Block force pushes. A stable tag must be on the first-parent history of `origin/main`, so `main` must not be deleted or rewritten. `develop` is protected by its own ruleset (DECISIONS.md, D6).
 6. **Trusted publishing policy on nuget.org.** Only after steps 3 to 5. Click your user name, then Trusted Publishing, and add a policy ([docs](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing)):
    - Repository Owner: `gabriel-sisjr`
-   - Repository: `DynamicQueryBuilder`
+   - Repository: `BuildiX`
    - Workflow File: `release.yml` (the file name only)
    - Environment: `nuget`. Required here: without it, any job of `release.yml` could get a key, whatever its environment.
 
@@ -101,7 +101,7 @@ Pre-releases are tagged on `develop`.
 
 1. Open a pull request to `develop` that updates `CHANGELOG.md`:
    - move the entries of `[Unreleased]` into a new section `## [0.1.0-alpha] - YYYY-MM-DD` below it, and leave `## [Unreleased]` empty;
-   - at the bottom, point `[Unreleased]` at `https://github.com/gabriel-sisjr/DynamicQueryBuilder/compare/v0.1.0-alpha...HEAD` and add `[0.1.0-alpha]: https://github.com/gabriel-sisjr/DynamicQueryBuilder/releases/tag/v0.1.0-alpha` (for later versions, `compare/v<previous>...v<new>`).
+   - at the bottom, point `[Unreleased]` at `https://github.com/gabriel-sisjr/BuildiX/compare/v0.1.0-alpha...HEAD` and add `[0.1.0-alpha]: https://github.com/gabriel-sisjr/BuildiX/releases/tag/v0.1.0-alpha` (for later versions, `compare/v<previous>...v<new>`).
 2. Merge it. Check that its rehearsal showed the expected version and notes.
 3. Tag the merge commit and push the tag:
 

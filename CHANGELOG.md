@@ -32,6 +32,7 @@ Nothing has been released yet. The first release is planned as `0.1.0-alpha`, wi
 ### Changed
 
 - The library is now called Buildix: package ID, assembly and root namespace (`Buildix.*` instead of `DynamicQueryBuilder.*`). Type and member names such as `DynamicQueryBuilderSettings` and `AddDynamicQueryBuilder` are unchanged for now. The `DynamicQueryBuilder` package on nuget.org is an unrelated project.
+- The repository is now `gabriel-sisjr/BuildiX`, and the documentation site moved to https://gabriel-sisjr.github.io/BuildiX/. Links to the old repository address redirect; the old site address does not.
 - The license is MIT. It was an AGPL-3.0 notice with a separate commercial license.
 - Target frameworks: `net10.0` and `net8.0`, instead of `net9.0` and `net8.0`. Npgsql 10.0.4 (was 9.0.3) and MySql.Data 26.10.0 (was 9.2.0).
 - Project and solution paths: `src/Buildix/Buildix.csproj`, `Buildix.sln` and `tests/Buildix.Tests`, instead of `src/DynamicQueryBuilder/DynamicQueryBuilder.csproj`, `DynamicQueryBuilder.sln` and `tests/DynamicQueryBuilderTests`. A `ProjectReference` to the old library path no longer builds: point it at `src/Buildix/Buildix.csproj`.
@@ -56,4 +57,4 @@ Nothing has been released yet. The first release is planned as `0.1.0-alpha`, wi
 
 - The example web API no longer contains a committed connection string. It reads it from user secrets or an environment variable.
 
-[Unreleased]: https://github.com/gabriel-sisjr/DynamicQueryBuilder/commits/develop
+[Unreleased]: https://github.com/gabriel-sisjr/BuildiX/commits/develop

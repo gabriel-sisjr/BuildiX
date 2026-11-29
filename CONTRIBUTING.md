@@ -8,7 +8,7 @@ fix, open an issue to discuss it: the code you want to change may be about to be
 
 - **Bugs and feature requests:** open an issue with one of the forms.
 - **Questions:** use
-  [GitHub Discussions](https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions).
+  [GitHub Discussions](https://github.com/gabriel-sisjr/BuildiX/discussions).
 - **Security vulnerabilities:** never in public. Follow [SECURITY.md](SECURITY.md).
 - **Conduct:** everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -26,8 +26,8 @@ fix, open an issue to discuss it: the code you want to change may be about to be
 ## Setting up
 
 ```bash
-git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git
-cd DynamicQueryBuilder
+git clone https://github.com/gabriel-sisjr/BuildiX.git
+cd BuildiX
 yarn install
 ```
 

@@ -44,7 +44,7 @@
         <IsPackable>false</IsPackable>
         <Authors>Gabriel Santana</Authors>
         <Copyright>Copyright (c) 2025 Gabriel Santana</Copyright>
-        <RepositoryUrl>https://github.com/gabriel-sisjr/DynamicQueryBuilder</RepositoryUrl>
+        <RepositoryUrl>https://github.com/gabriel-sisjr/BuildiX</RepositoryUrl>
     </PropertyGroup>
 
     <!--

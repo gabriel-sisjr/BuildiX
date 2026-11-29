@@ -24,7 +24,7 @@ Tomadas em 26/11/2026 pelo mantenedor.
 
 - Segue o padrão do outro pacote do mantenedor, o Coordix: uma palavra curta, própria, sem `Sql` nem `Query` no nome.
 - `QueryForge`, considerado antes, já está ocupado no nuget.org por um builder de LINQ para EF Core. `Buildix` estava livre no índice do nuget.org em 26/11/2026; não houve checagem de marca registrada.
-- O repositório no GitHub continua se chamando `DynamicQueryBuilder`: renomeá-lo mudaria o endereço do site de documentação e fica fora deste item.
+- O repositório no GitHub foi renomeado para `BuildiX` em 29/11/2026, antes de qualquer publicação, então os metadados do pacote e a política de Trusted Publishing já usam o nome final. O site de documentação passou para `gabriel-sisjr.github.io/BuildiX`, e o endereço antigo não redireciona.
 - Os nomes de tipos e membros que carregam o nome antigo (`DynamicQueryBuilderModule`, `DynamicQueryBuilderSettings`, `AddDynamicQueryBuilder`) ficam como estão até a reescrita do registro em DI e das configurações (F2-15, F3-09).
 
 ## D3. Licença

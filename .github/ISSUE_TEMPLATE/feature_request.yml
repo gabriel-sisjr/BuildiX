@@ -8,11 +8,11 @@ body:
         Thanks for the suggestion.
 
         A rewrite of the core is planned before the first release. The planned work is in
-        [ROADMAP.md](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/ROADMAP.md)
+        [ROADMAP.md](https://github.com/gabriel-sisjr/BuildiX/blob/develop/ROADMAP.md)
         (in Portuguese). Check it first: your idea may already be on it.
 
         For questions, use
-        [GitHub Discussions](https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions).
+        [GitHub Discussions](https://github.com/gabriel-sisjr/BuildiX/discussions).
   - type: textarea
     id: problem
     attributes:

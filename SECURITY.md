@@ -17,7 +17,7 @@ Please do not report security problems through public issues, discussions or pul
 
 Report them privately through GitHub private vulnerability reporting:
 
-<https://github.com/gabriel-sisjr/DynamicQueryBuilder/security/advisories/new>
+<https://github.com/gabriel-sisjr/BuildiX/security/advisories/new>
 
 A useful report includes:
 

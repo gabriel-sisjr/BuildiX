@@ -315,7 +315,7 @@ Os 13 itens estão feitos, um commit por item no PR #19, mais dois commits de co
 | ID    | Status | Observação |
 | ----- | ------ | ---------- |
 | F1-01 | ⚠️     | Modelo definido e registrado como D6: `develop` é a branch padrão e gera as pré-versões (alpha, beta, rc); `main` recebe só versões estáveis, por fast-forward até o commit que vira estável. O workflow de release exige tag de pré-versão na linha principal da `develop` e tag estável na da `main`. Por decisão do mantenedor, a `main` fica em `56d2844` até a primeira versão estável (F8-01), então o critério "`main` deixa de estar no primeiro commit" fica pendente como exceção aceita |
-| F1-02 | ✅     | Nome escolhido: `Buildix` (D2), no padrão do Coordix; `QueryForge` estava ocupado. Pacote, assembly, namespace raiz, projetos, solução e DocFX renomeados. O ensaio do PR #19 gerou `Buildix.0.1.0-alpha.0.23.nupkg`. O repositório no GitHub mantém o nome `DynamicQueryBuilder`. Os tipos que levam o nome antigo ficam até F2-15/F3-09. Reserva de prefixo e 2FA no nuget.org são pendências do mantenedor |
+| F1-02 | ✅     | Nome escolhido: `Buildix` (D2), no padrão do Coordix; `QueryForge` estava ocupado. Pacote, assembly, namespace raiz, projetos, solução e DocFX renomeados. O ensaio do PR #19 gerou `Buildix.0.1.0-alpha.0.23.nupkg`. O repositório foi renomeado para `BuildiX` em 29/11/2026, antes de qualquer publicação. Os tipos que levam o nome antigo ficam até F2-15/F3-09. Reserva de prefixo e 2FA no nuget.org são pendências do mantenedor |
 | F1-03 | ✅     | Texto integral da MIT em `LICENSE`, um único selo, `PackageLicenseExpression` MIT e `COMMERCIAL_LICENSE.md` removido. Sem CLA (D3). O reconhecimento da licença pelo GitHub vale a partir do merge |
 | F1-04 | ✅     | `Directory.Build.props` (raiz e `src/`), gerenciamento central de pacotes, `global.json` (SDK 10.0.101, `latestPatch`), `LangVersion` 14.0 e manifesto de ferramentas (DocFX, validador de pacote, ReportGenerator). O Dependabot passou a atualizar o SDK. Nenhuma propriedade repetida entre projetos |
 | F1-05 | ✅     | `net10.0` e `net8.0`; Npgsql 9.0.3 → 10.0.4 (o 11 só tem alvo `net10.0`), MySql.Data 9.2.0 → 26.10.0, Microsoft.AspNetCore.OpenApi 10.0.15. Os 65 testes rodam em `net10.0` e `net8.0` no CI |
@@ -332,7 +332,6 @@ Pendências do mantenedor, fora do alcance do PR:
 
 - Depois do merge: tornar "Lint commit messages" um check obrigatório no ruleset "Protect default branch".
 - No nuget.org e no GitHub, nesta ordem (`RELEASING.md`): 2FA; pedido de reserva do prefixo `Buildix`; environment `nuget` só para tags `v*`, com revisor obrigatório e sem bypass de admin; ruleset para tags `v*`; ruleset na `main`; política de Trusted Publishing restrita ao environment e ao pacote `Buildix`; variável `NUGET_USER`.
-- Opcional: renomear o repositório para `Buildix`. Isso muda o endereço do site de documentação.
 
 Apareceram durante a fase e ficam para fases seguintes:
 

@@ -4,7 +4,7 @@
 
 A .NET library for building SQL `SELECT` statements with a fluent API, plus a reader that lists the tables and columns of a database.
 
-Buildix was called DynamicQueryBuilder until November 2026. The GitHub repository keeps that name for now, so its links and the documentation site haven't moved.
+Buildix was called DynamicQueryBuilder until November 2026. The GitHub repository was renamed to `BuildiX` at the same time. Links to the old repository address redirect, but the old documentation site address doesn't: the site is now at <https://gabriel-sisjr.github.io/BuildiX/>.
 
 > [!WARNING]
 > **Pre-alpha: don't use it in production.**
@@ -63,18 +63,18 @@ Buildix was called DynamicQueryBuilder until November 2026. The GitHub repositor
 
 Buildix is not published on NuGet yet. Its old name was DynamicQueryBuilder, but the `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, so don't install it expecting this library.
 
-To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `DynamicQueryBuilder`. From the folder that contains both the clone and your project:
+To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `BuildiX`. From the folder that contains both the clone and your project:
 
 ```bash
-git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git
-dotnet add YourApp/YourApp.csproj reference DynamicQueryBuilder/src/Buildix/Buildix.csproj
+git clone https://github.com/gabriel-sisjr/BuildiX.git
+dotnet add YourApp/YourApp.csproj reference BuildiX/src/Buildix/Buildix.csproj
 ```
 
 Or add the reference to your project file yourself:
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../DynamicQueryBuilder/src/Buildix/Buildix.csproj" />
+  <ProjectReference Include="../BuildiX/src/Buildix/Buildix.csproj" />
 </ItemGroup>
 ```
 
@@ -190,7 +190,7 @@ Only `FROM` is checked against the map: the joined table, the column names and t
 
 ## 📚 Documentation
 
-The [documentation site](https://gabriel-sisjr.github.io/DynamicQueryBuilder/) has a getting-started guide and the API reference.
+The [documentation site](https://gabriel-sisjr.github.io/BuildiX/) has a getting-started guide and the API reference.
 
 Notable changes are listed in [CHANGELOG.md](CHANGELOG.md). Nothing has been released yet; [RELEASING.md](RELEASING.md) describes how releases will be made.
 
@@ -231,9 +231,9 @@ MIT, see [LICENSE](LICENSE).
 ## 💬 Support
 
 If you need help or have questions:
-- 📚 Check the [documentation](https://gabriel-sisjr.github.io/DynamicQueryBuilder/)
-- 🐛 Report issues on [GitHub Issues](https://github.com/gabriel-sisjr/DynamicQueryBuilder/issues)
-- 💬 Join the discussion in [GitHub Discussions](https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions)
+- 📚 Check the [documentation](https://gabriel-sisjr.github.io/BuildiX/)
+- 🐛 Report issues on [GitHub Issues](https://github.com/gabriel-sisjr/BuildiX/issues)
+- 💬 Join the discussion in [GitHub Discussions](https://github.com/gabriel-sisjr/BuildiX/discussions)
 
 ## 👤 Author
 

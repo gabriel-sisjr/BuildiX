@@ -8,11 +8,11 @@ body:
         Thanks for taking the time to report a bug.
 
         Buildix is pre-alpha. Check the known limitations in the
-        [README](https://github.com/gabriel-sisjr/DynamicQueryBuilder#known-limitations)
+        [README](https://github.com/gabriel-sisjr/BuildiX#known-limitations)
         first: they are documented and do not need a new issue.
 
         **Do not report security vulnerabilities here.** Use a
-        [private security advisory](https://github.com/gabriel-sisjr/DynamicQueryBuilder/security/advisories/new)
+        [private security advisory](https://github.com/gabriel-sisjr/BuildiX/security/advisories/new)
         instead (see SECURITY.md).
   - type: textarea
     id: description
