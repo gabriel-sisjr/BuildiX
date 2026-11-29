@@ -1,0 +1,88 @@
+name: Bug report
+description: Report something in Buildix that does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        Buildix is pre-alpha. Check the known limitations in the
+        [README](https://github.com/gabriel-sisjr/BuildiX#known-limitations)
+        first: they are documented and do not need a new issue.
+
+        **Do not report security vulnerabilities here.** Use a
+        [private security advisory](https://github.com/gabriel-sisjr/BuildiX/security/advisories/new)
+        instead (see SECURITY.md).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what happened and, if any, the full exception message.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Code to reproduce
+      description: The smallest code that shows the problem, with the SQL it generated.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected instead, such as the SQL you expected.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or branch
+      description: Nothing is released yet. Give the commit or branch you built Buildix from.
+      placeholder: develop at 1a2b3c4
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Target framework
+      description: The target framework of the project that uses Buildix.
+      options:
+        - "net10.0"
+        - "net8.0"
+        - "Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      description: The database involved, if the problem depends on one.
+      options:
+        - "PostgreSQL"
+        - "MySQL"
+        - "Not database specific"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, .NET SDK version and database server version.
+      placeholder: Ubuntu 24.04, .NET SDK 10.0.101, PostgreSQL 17
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that helps, such as logs or a link to a repository.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this bug is not reported yet.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true

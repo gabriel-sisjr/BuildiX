@@ -1,0 +1,60 @@
+<Project>
+
+    <!--
+      Settings shared by every project in the repository (library, tests, examples).
+      A project file keeps only what is specific to it. Package versions live in
+      Directory.Packages.props; the SDK version lives in global.json.
+    -->
+
+    <!-- Target frameworks, defined once and referenced by the project files. -->
+    <PropertyGroup>
+        <!-- The library and its tests (the tests run on every framework the library targets). -->
+        <BuildixLibraryTargetFrameworks>net10.0;net8.0</BuildixLibraryTargetFrameworks>
+        <!-- The example applications. -->
+        <BuildixAppTargetFramework>net10.0</BuildixAppTargetFramework>
+    </PropertyGroup>
+
+    <!-- Language and compiler. -->
+    <PropertyGroup>
+        <!-- Pinned instead of the per-framework default, so every target compiles the same C#. -->
+        <LangVersion>14.0</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <!-- Quality gate: any compiler, analyzer or NuGet warning fails the build. -->
+    <PropertyGroup>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!--
+          The .NET 10 rule set in Recommended mode, pinned: "latest" depends on the SDK patch
+          (it means 9.0 on SDK 10.0.101), and without a value each target framework would get
+          its own level (8.0 rules for net8.0). Suppressions are pointwise: see
+          src/Buildix/GlobalSuppressions.cs, the tests section of .editorconfig and the
+          inline CA1304/CA1311 pragma around ToUpper in src/Buildix/Builders/QueryBuilder.cs
+          (the culture-invariant fix changes the generated SQL: F2-06).
+        -->
+        <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    </PropertyGroup>
+
+    <!--
+      Packaging. Nothing is packed unless its project opts in with IsPackable=true. The
+      metadata shared by the packages (icon, URLs, symbols) is in src/Directory.Build.props.
+    -->
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <Authors>Gabriel Santana</Authors>
+        <Copyright>Copyright (c) 2025 Gabriel Santana</Copyright>
+        <RepositoryUrl>https://github.com/gabriel-sisjr/BuildiX</RepositoryUrl>
+    </PropertyGroup>
+
+    <!--
+      Official builds. On GitHub Actions the PDBs get normalized source paths (/_/...), so
+      the same commit always produces the same binaries. Deterministic compilation and
+      embedded untracked sources are SDK defaults. Local builds keep real paths for
+      debugging; pass -p:ContinuousIntegrationBuild=true to reproduce a CI build.
+    -->
+    <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+</Project>

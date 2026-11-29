@@ -1,0 +1,40 @@
+<Project>
+
+    <!--
+      Central Package Management: every package version is declared here, once.
+      Project files reference packages without a Version attribute.
+    -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <!-- Library (src/Buildix). -->
+    <ItemGroup>
+        <PackageVersion Include="MySql.Data" Version="26.10.0" />
+        <!-- 10.0.x is the last line with a net8.0 build; Npgsql 11 targets net10.0 only. -->
+        <PackageVersion Include="Npgsql" Version="10.0.4" />
+    </ItemGroup>
+
+    <!-- Tests (tests/Buildix.Tests). -->
+    <ItemGroup>
+        <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+        <PackageVersion Include="Moq" Version="4.21.0" />
+        <PackageVersion Include="Shouldly" Version="4.3.0" />
+        <PackageVersion Include="xunit" Version="2.9.3" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    </ItemGroup>
+
+    <!-- Build tooling, referenced with PrivateAssets="all" (never a package dependency). -->
+    <ItemGroup>
+        <!-- Derives the version from git tags (src/Directory.Build.props). -->
+        <PackageVersion Include="MinVer" Version="8.0.0" />
+    </ItemGroup>
+
+    <!-- Examples (examples/). -->
+    <ItemGroup>
+        <!-- Follows the examples' framework: 10.0.x for net10.0 (11.0.0 targets net11.0 only). -->
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    </ItemGroup>
+
+</Project>

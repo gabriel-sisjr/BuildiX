@@ -1,0 +1,55 @@
+<Project>
+
+    <!--
+      Settings for the projects under src/, on top of the repository-wide ones. MSBuild
+      imports only the nearest Directory.Build.props, so this file imports the root one
+      first. The package metadata shared by every Buildix package lives here; a project
+      file keeps what is specific to its package (description, tags, readme) and opts in
+      to packing with IsPackable=true.
+    -->
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <!-- Package metadata. -->
+    <PropertyGroup>
+        <PackageProjectUrl>https://gabriel-sisjr.github.io/BuildiX/</PackageProjectUrl>
+        <RepositoryType>git</RepositoryType>
+        <!-- Puts the repository URL and the commit in the nuspec (Source Link itself is built into the SDK). -->
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageIcon>logo-128-128.png</PackageIcon>
+    </PropertyGroup>
+
+    <!--
+      Version: MinVer derives it from the latest "v"-prefixed git tag reachable from the
+      commit (v0.1.0-alpha gives 0.1.0-alpha); there is no version in any project file.
+      Between tags it appends the number of commits since the tag (0.1.0-alpha.3 is three
+      commits after v0.1.0-alpha); after a stable tag it bumps the patch (1.0.1-alpha.0.N).
+      With no tag at all the version is 0.1.0-alpha.0.<commits since the first commit>.
+      A shallow clone gives a wrong version without any warning, so every workflow that
+      builds the library checks out the full history (fetch-depth: 0).
+    -->
+    <PropertyGroup>
+        <MinVerTagPrefix>v</MinVerTagPrefix>
+        <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+        <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
+        <PackageReleaseNotes>https://github.com/gabriel-sisjr/BuildiX/blob/develop/CHANGELOG.md</PackageReleaseNotes>
+    </PropertyGroup>
+
+    <!-- Only packable projects get MinVer: item conditions see the project's own IsPackable. -->
+    <ItemGroup Condition="'$(IsPackable)' == 'true'">
+        <PackageReference Include="MinVer" PrivateAssets="all" />
+    </ItemGroup>
+
+    <!-- Symbols (a .snupkg next to the .nupkg) and package validation at pack time. -->
+    <PropertyGroup>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <!-- Checks that every target framework exposes a compatible API. -->
+        <EnablePackageValidation>true</EnablePackageValidation>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Source: assets/logo.svg. -->
+        <None Include="$(MSBuildThisFileDirectory)../assets/logo-128-128.png" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
+
+</Project>

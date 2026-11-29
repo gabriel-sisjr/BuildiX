@@ -4,8 +4,8 @@
     {
       "src": [
         {
-          "src": "src/DynamicQueryBuilder",
-          "files": ["DynamicQueryBuilder.csproj"]
+          "src": "src/Buildix",
+          "files": ["Buildix.csproj"]
         }
       ],
       "output": "docs/api"
@@ -25,8 +25,8 @@
     "output": "_site",
     "template": ["default", "modern"],
     "globalMetadata": {
-      "_appName": "DynamicQueryBuilder",
-      "_appTitle": "DynamicQueryBuilder",
+      "_appName": "Buildix",
+      "_appTitle": "Buildix",
       "_enableSearch": true
     }
   }

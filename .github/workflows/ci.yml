@@ -28,24 +28,77 @@ jobs:
     timeout-minutes: 15
 
     steps:
+      # Full history and tags: MinVer derives the version from them, and a shallow clone
+      # silently gives a wrong version.
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup .NET (8 & 9)
+      # global.json pins the SDK that builds everything (newest 10.0.1xx patch), which
+      # also runs the net10.0 tests. The 8.0 SDK is installed only for its runtime, which
+      # the net8.0 test run needs; global.json still selects the 10.0 SDK.
+      - name: Setup .NET (SDK from global.json, 8 runtime)
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
+          global-json-file: global.json
+          dotnet-version: 8.0.x
 
       - name: Restore
-        run: dotnet restore DynamicQueryBuilder.sln
+        run: dotnet restore Buildix.sln
+
+      - name: Restore tools (versions pinned in .config/dotnet-tools.json)
+        run: dotnet tool restore
+
+      - name: Check formatting
+        # Whitespace, code style and naming rules from .editorconfig; fails on any change.
+        run: dotnet format Buildix.sln --verify-no-changes --no-restore --verbosity normal
 
       - name: Build
-        run: dotnet build DynamicQueryBuilder.sln -c Release --no-restore
+        run: dotnet build Buildix.sln -c Release --no-restore
 
       - name: Test
         # TreatNoTestsAsError: a run that discovers zero tests fails instead of passing.
-        run: dotnet test DynamicQueryBuilder.sln -c Release --no-build --logger "console;verbosity=normal" -- RunConfiguration.TreatNoTestsAsError=true
+        # Coverlet writes one coverage.cobertura.xml per target framework under TestResults/.
+        run: >-
+          dotnet test Buildix.sln -c Release --no-build
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage" --results-directory TestResults
+          -- RunConfiguration.TreatNoTestsAsError=true
+
+      # Merges the coverage of every target framework and fails the job when line or branch
+      # coverage falls below the minimum. The minimum is a ratchet: it is the measured
+      # coverage rounded down to an integer (75.6% lines, 66.4% branches when it was set).
+      # Raise it when coverage rises; never lower it to make a change pass.
+      # The threshold arguments have no leading dash, one argument per key, integers only:
+      # ReportGenerator silently ignores "-minimumCoverageThresholds:...".
+      - name: Coverage
+        id: coverage
+        run: >-
+          dotnet reportgenerator
+          "-reports:TestResults/**/coverage.cobertura.xml"
+          -targetdir:coverage
+          "-reporttypes:MarkdownSummaryGithub;JsonSummary;HtmlInline"
+          minimumCoverageThresholds:lineCoverage=75
+          minimumCoverageThresholds:branchCoverage=66
+
+      # The summary is the coverage report of the pull request: Dependabot runs get a
+      # read-only token, so a pull request comment would fail on them. ReportGenerator
+      # writes the report even when the minimum fails, so these steps run in that case too.
+      - name: Coverage summary
+        if: always() && steps.coverage.outcome != 'skipped'
+        run: |
+          if [[ -f coverage/SummaryGithub.md ]]; then
+            cat coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No coverage report was generated."
+          fi
+
+      - name: Upload coverage report
+        if: always() && steps.coverage.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: warn

@@ -8,6 +8,20 @@
         "docfx"
       ],
       "rollForward": false
+    },
+    "meziantou.framework.nugetpackagevalidation.tool": {
+      "version": "2.0.24",
+      "commands": [
+        "meziantou.validate-nuget-package"
+      ],
+      "rollForward": false
+    },
+    "dotnet-reportgenerator-globaltool": {
+      "version": "5.6.1",
+      "commands": [
+        "reportgenerator"
+      ],
+      "rollForward": false
     }
   }
 }

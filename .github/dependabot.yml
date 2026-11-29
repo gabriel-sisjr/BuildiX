@@ -5,14 +5,19 @@
 # devDependencies: "chore(deps-dev): bump ..."). commitlint's subject-case rule
 # rejects "Bump", and two things can produce it:
 # - the NuGet updater ignores `include: scope` and always writes "Bump", so its
-#   scope lives in the prefix and its titles need a lowercase "bump" when
-#   squash-merging;
+#   scope lives in the prefix;
 # - the npm and Actions updaters copy the casing of the last Dependabot commit
-#   on the default branch, so one squash-merged "Bump" switches them to "Bump".
+#   on the default branch, so one merged "Bump" switches them to "Bump".
+# commitlint.config.js skips Dependabot's own "Bump" commits (header plus its
+# Signed-off-by line), but the "Commit messages" workflow still checks the PR
+# title, which becomes the merge (or squash) commit header: lowercase "Bump" in
+# the title before merging.
 version: 2
 updates:
-  # The root solution references src, tests and examples, and the same updater
-  # also reads the local tool manifest (.config/dotnet-tools.json, which pins docfx).
+  # The root solution references src, tests and examples. Every package version is
+  # in Directory.Packages.props (central package management), and the same updater
+  # also reads the local tool manifest (.config/dotnet-tools.json, which pins docfx,
+  # the package validator and ReportGenerator).
   - package-ecosystem: nuget
     directory: /
     schedule:
@@ -20,6 +25,20 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # Microsoft.AspNetCore.OpenApi 11 targets net11.0 only. The examples target
+      # net10.0, and the 11.0.0 package still restores there (only its TFM-less build
+      # targets apply) and then fails to compile, so the major bump would look valid
+      # until the build. Take its majors together with the examples' framework.
+      - dependency-name: Microsoft.AspNetCore.OpenApi
+        update-types:
+          - version-update:semver-major
+      # Npgsql 11 targets net10.0 only and the library also targets net8.0, so restore
+      # fails (NU1202). Remove this when net8.0 is dropped or the library pins Npgsql
+      # per target framework.
+      - dependency-name: Npgsql
+        versions:
+          - ">= 11"
     groups:
       nuget-minor-patch:
         applies-to: version-updates
@@ -28,6 +47,18 @@ updates:
         update-types:
           - minor
           - patch
+
+  # The .NET SDK pinned in global.json. A bump raises the minimum SDK every machine
+  # must have installed (rollForward latestPatch accepts only that version or a later
+  # patch of the same feature band), so check the new version is available locally
+  # before merging.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
 
   # Commit tooling only (commitlint, husky); nothing here ships with the library.
   - package-ecosystem: npm

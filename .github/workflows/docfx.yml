@@ -1,12 +1,15 @@
 name: Build and Deploy DocFX
 
+# develop publishes the docs (branch model: DECISIONS.md, D6). main only receives
+# stable releases and stays at its first commit until 1.0; revisit the publishing
+# branch with the first stable release.
 on:
   push:
     branches:
-      - develop # TODO: Change to main in the future.
+      - develop
   pull_request:
     branches:
-      - develop # TODO: Change to main in the future.
+      - develop
 
 permissions:
   contents: read
@@ -24,17 +27,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Full history and tags: docfx builds the library, whose version MinVer derives
+      # from them; a shallow clone silently gives a wrong version.
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup .NET (8 & 9)
+      # global.json pins the SDK whose MSBuild docfx uses to load the library project.
+      # 8.0.x follows the library's net8.0 target, as in the CI workflow.
+      - name: Setup .NET (SDK from global.json, 8)
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
+          global-json-file: global.json
+          dotnet-version: 8.0.x
 
       - name: Restore DocFX (version pinned in .config/dotnet-tools.json)
         run: dotnet tool restore
@@ -54,9 +61,8 @@ jobs:
           path: _site
 
   deploy:
-    # develop is the publishing branch: only a push to it deploys. Pull requests
-    # still build the docs above as validation, but never publish.
-    # Revisited in F1-01 (branch model).
+    # develop is the publishing branch (D6): only a push to it deploys. Pull
+    # requests still build the docs above as validation, but never publish.
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
     needs: build
     runs-on: ubuntu-latest

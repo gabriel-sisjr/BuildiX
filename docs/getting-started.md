@@ -3,40 +3,40 @@
 > [!WARNING]
 > **Pre-alpha: don't use it in production.**
 >
-> - **Not on NuGet.** The library isn't published. The `DynamicQueryBuilder` package on nuget.org is an unrelated project.
+> - **Not on NuGet.** Buildix isn't published yet. The `DynamicQueryBuilder` package on nuget.org is an unrelated project, not an older version of this library.
 > - **The API will change.** A rewrite is planned, and nothing here is stable.
-> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md).
+> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/BuildiX/blob/develop/SECURITY.md).
 > - **Almost no validation.** The only check on names is that the upper-cased `FROM` table is a key of the map passed to `Setup`. The column lists in that map are never read, and columns, joined tables, conditions and values aren't checked.
 
 ## 📦 Installation
 
-DynamicQueryBuilder is not published on NuGet yet. The `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, so don't install it expecting this library.
+Buildix is not published on NuGet yet. Its old name was DynamicQueryBuilder, but the `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, so don't install it expecting this library.
 
-To try it, clone the repository and add a project reference to `src/DynamicQueryBuilder/DynamicQueryBuilder.csproj`. The library targets `net8.0` and `net9.0`. From the folder that contains both the clone and your project:
+To try it, clone the repository and add a project reference to `src/Buildix/Buildix.csproj`. The library targets `net10.0` and `net8.0` and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, `BuildiX`. From the folder that contains both the clone and your project:
 
 ```bash
-git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git
-dotnet add YourApp/YourApp.csproj reference DynamicQueryBuilder/src/DynamicQueryBuilder/DynamicQueryBuilder.csproj
+git clone https://github.com/gabriel-sisjr/BuildiX.git
+dotnet add YourApp/YourApp.csproj reference BuildiX/src/Buildix/Buildix.csproj
 ```
 
 Or add the reference to your project file yourself:
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../DynamicQueryBuilder/src/DynamicQueryBuilder/DynamicQueryBuilder.csproj" />
+  <ProjectReference Include="../BuildiX/src/Buildix/Buildix.csproj" />
 </ItemGroup>
 ```
 
 ## 🛠 Usage
 
-### Setting Up DynamicQueryBuilder
+### Setting Up Buildix
 
 1. Register the services in `Program.cs`. `AddDynamicQueryBuilder` takes a `DynamicQueryBuilderSettings` with the connection string and the database driver:
 
 ```csharp
-using DynamicQueryBuilder;
-using DynamicQueryBuilder.Models.Enums.Helpers.Databases;
-using DynamicQueryBuilder.Models.Helpers;
+using Buildix;
+using Buildix.Models.Enums.Helpers.Databases;
+using Buildix.Models.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,7 +52,7 @@ This registers two scoped services: the metadata reader (`IGetDatabaseMetaData`)
 2. Inject the metadata reader where you need it. `GetDatabaseTablesMetaDataAsync` takes no arguments; the driver comes from the settings:
 
 ```csharp
-using DynamicQueryBuilder.Interfaces.Helpers;
+using Buildix.Interfaces.Helpers;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -180,8 +180,8 @@ You get a builder from `QueryBuilder.Create()`, from `new QueryBuilder()`, or as
 The samples below use `QueryBuilder.Create()` and this map:
 
 ```csharp
-using DynamicQueryBuilder.Builders;
-using DynamicQueryBuilder.Models.Enums.SqlOperators;
+using Buildix.Builders;
+using Buildix.Models.Enums.SqlOperators;
 
 var tables = new Dictionary<string, List<string>>
 {

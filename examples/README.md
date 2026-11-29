@@ -1,15 +1,16 @@
 # Examples
 
-Both example projects are part of `DynamicQueryBuilder.sln` and reference the library in
-`src/DynamicQueryBuilder` with a `ProjectReference`, so they always build against the code in this
-repository, not against a NuGet package.
+Both example projects are part of `Buildix.sln` and reference the library in `src/Buildix` with a
+`ProjectReference`, so they always build against the code in this repository, not against a NuGet package.
+The controller, its route and the configuration key still use the library's old name, DynamicQueryBuilder;
+they change when the example is rewritten.
 
 > **Local use only.** `ClientWebAPI` has no authentication and returns the structure of the database to
 > anyone who can reach it. Do not deploy it or expose it to a network.
 
 ## ClientWebAPI
 
-An ASP.NET Core Web API targeting `net9.0`. At startup, `Program.cs` reads the connection string
+An ASP.NET Core Web API targeting `net10.0`. At startup, `Program.cs` reads the connection string
 `ConnectionStrings:DynamicQueryBuilder` and registers the library with `AddDynamicQueryBuilder`. The driver is
 fixed to PostgreSQL in code, so the value must be a PostgreSQL connection string in
 [Npgsql format](https://www.npgsql.org/doc/connection-string-parameters.html).
@@ -32,20 +33,22 @@ What to expect today:
 - `relatedSchema`, `relatedTable` and `relatedColumn` are null when the column isn't a foreign key or the
   connecting role doesn't own the tables, even if it has every other privilege. For a multi-column foreign key, each column is listed once per
   referenced column, so some of those rows name the wrong `relatedColumn`.
-- In the `Development` environment the app maps `/openapi/v1.json`, but that request currently fails with
-  HTTP 500 (`Unsupported HTTP method`) because the action has no HTTP method attribute.
+- In the `Development` environment the app maps `/openapi/v1.json`. The document it returns lists no operations
+  (`"paths": { }`): the action has no HTTP method attribute, so the OpenAPI generator leaves it out.
 - `WeatherForecast.cs` and `ClientWebAPI.http` are leftovers from the project template. The request in
   `ClientWebAPI.http` targets `/weatherforecast/`, which does not exist and returns 404.
 
 ## ConsoleClient
 
-A placeholder console app targeting `net9.0` that prints `Hello, World!`. It references the library but does not
+A placeholder console app targeting `net10.0` that prints `Hello, World!`. It references the library but does not
 use it yet.
 
 ## Prerequisites
 
-- .NET SDK 9.0 or later. The examples target `net9.0`. Building the whole solution also builds the library and
-  the tests for `net8.0` and `net9.0`, and running the `net8.0` tests also needs the .NET 8 runtime.
+- The .NET 10 SDK. `global.json` at the repository root pins version 10.0.101 and accepts any later 10.0.1xx
+  patch. The examples target `net10.0`, which runs on the runtime that comes with that SDK. Building the whole
+  solution also builds the library and the tests for `net10.0` and `net8.0`, and running the `net8.0` tests also
+  needs the .NET 8 runtime.
 - For `ClientWebAPI`, a PostgreSQL server you can connect to.
 
 ## Configure the connection string
@@ -88,7 +91,7 @@ names both options.
 From the repository root:
 
 ```bash
-dotnet build DynamicQueryBuilder.sln
+dotnet build Buildix.sln
 
 dotnet run --project examples/ClientWebAPI/ClientWebAPI
 # in another terminal:

@@ -2,14 +2,14 @@
 
 ## Supported versions
 
-DynamicQueryBuilder is pre-alpha. Nothing has been released: there are no tags, no GitHub releases and no NuGet package published from this repository.
+Buildix (called DynamicQueryBuilder until November 2026) is pre-alpha. Nothing has been released: there are no tags, no GitHub releases and no NuGet package published from this repository.
 
 | Version                                  | Receives security fixes |
 | ---------------------------------------- | ----------------------- |
 | Default branch (currently `develop`)     | Yes, best effort        |
 | Any other branch, fork or older commit   | No                      |
 
-The `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project. Report problems in that package to its own maintainers, not here.
+The `DynamicQueryBuilder` package on nuget.org belongs to an unrelated project, not to an older version of Buildix. Report problems in that package to its own maintainers, not here.
 
 ## Reporting a vulnerability
 
@@ -17,7 +17,7 @@ Please do not report security problems through public issues, discussions or pul
 
 Report them privately through GitHub private vulnerability reporting:
 
-<https://github.com/gabriel-sisjr/DynamicQueryBuilder/security/advisories/new>
+<https://github.com/gabriel-sisjr/BuildiX/security/advisories/new>
 
 A useful report includes:
 

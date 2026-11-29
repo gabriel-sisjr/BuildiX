@@ -2,19 +2,20 @@
 _layout: landing
 ---
 
-# DynamicQueryBuilder
+# Buildix
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE)
-[![License](https://img.shields.io/badge/License-AGPL-blue.svg)](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gabriel-sisjr/BuildiX/blob/develop/LICENSE)
 
 A .NET library for building SQL `SELECT` statements with a fluent API, plus a reader that lists the tables and columns of a database.
+
+Buildix was called DynamicQueryBuilder until November 2026. The GitHub repository was renamed to `BuildiX` at the same time. Links to the old repository address redirect, but the old documentation site address doesn't: the site is now at <https://gabriel-sisjr.github.io/BuildiX/>.
 
 > [!WARNING]
 > **Pre-alpha: don't use it in production.**
 >
-> - **Not on NuGet.** The library isn't published. The `DynamicQueryBuilder` package on nuget.org is an unrelated project.
+> - **Not on NuGet.** Buildix isn't published yet. The `DynamicQueryBuilder` package on nuget.org is an unrelated project, not an older version of this library.
 > - **The API will change.** A rewrite is planned, and nothing here is stable.
-> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md).
+> - **No protection against SQL injection.** Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the [security policy](https://github.com/gabriel-sisjr/BuildiX/blob/develop/SECURITY.md).
 > - **Almost no validation.** The only check on names is that the upper-cased `FROM` table is a key of the map passed to `Setup`. The column lists in that map are never read, and columns, joined tables, conditions and values aren't checked.
 
 ## 🚀 Features
@@ -64,11 +65,13 @@ A .NET library for building SQL `SELECT` statements with a fluent API, plus a re
 
 ## 📚 Documentation
 
-[Getting started](docs/getting-started.md) shows how to try the library from a clone of the repository, register it and build queries. The [API reference](xref:DynamicQueryBuilder.Builders.QueryBuilder) is generated from the source code.
+[Getting started](docs/getting-started.md) shows how to try the library from a clone of the repository, register it and build queries. The [API reference](xref:Buildix.Builders.QueryBuilder) is generated from the source code.
+
+Notable changes are listed in the [changelog](https://github.com/gabriel-sisjr/BuildiX/blob/develop/CHANGELOG.md). Nothing has been released yet.
 
 ## 💡 Examples
 
-The repository's [examples](https://github.com/gabriel-sisjr/DynamicQueryBuilder/tree/develop/examples) folder has two projects. Both are part of `DynamicQueryBuilder.sln` and reference the library project directly. See [examples/README.md](https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/examples/README.md) for how to run them.
+The repository's [examples](https://github.com/gabriel-sisjr/BuildiX/tree/develop/examples) folder has two projects. Both are part of `Buildix.sln` and reference the library project directly. See [examples/README.md](https://github.com/gabriel-sisjr/BuildiX/blob/develop/examples/README.md) for how to run them.
 
 - `ClientWebAPI`: an ASP.NET Core API that returns the metadata reader's output over HTTP. It has no authentication, so run it locally only. It needs a PostgreSQL connection string under `ConnectionStrings:DynamicQueryBuilder`: run `dotnet user-secrets set "ConnectionStrings:DynamicQueryBuilder" "<value>"` in `examples/ClientWebAPI/ClientWebAPI`, or set the `ConnectionStrings__DynamicQueryBuilder` environment variable. Without it, the app stops at startup.
 - `ConsoleClient`: a placeholder that prints "Hello, World!". It doesn't use the library yet.
@@ -85,28 +88,28 @@ A rewrite of the core is planned before the first release. It covers:
 - [ ] Working metadata readers: real primary keys, composite foreign keys and a MySQL query that runs
 - [ ] Tests that run the generated SQL against real databases
 - [ ] More documentation and complete examples
-- [ ] A first pre-release on NuGet, under a different package ID
+- [ ] A first pre-release on NuGet, as `Buildix`
 - [ ] SQL Server support before 1.0
-- [ ] Target frameworks `net10.0` and `net8.0`, plus `netstandard2.0` for the core
+- [x] Target frameworks `net10.0` and `net8.0`
+- [ ] `netstandard2.0` as an additional target for the core
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+Contributions are welcome. [CONTRIBUTING.md](https://github.com/gabriel-sisjr/BuildiX/blob/develop/CONTRIBUTING.md) explains the prerequisites, the build and test commands, the branch model and the commit and pull request conventions. For anything larger than a small fix, open an issue first to discuss what you would like to change.
+
+Everyone who takes part follows the [Code of Conduct](https://github.com/gabriel-sisjr/BuildiX/blob/develop/CODE_OF_CONDUCT.md).
 
 ## 📝 License
 
-This project is licensed under:
-
-- **AGPL-3.0** license for open-source and personal projects
-- **Commercial License** for commercial use (Contact gabriel.sistemasjr@gmail.com for details)
+MIT, see [LICENSE](https://github.com/gabriel-sisjr/BuildiX/blob/develop/LICENSE).
 
 ## 💬 Support
 
 If you need help or have questions:
 
 - 📚 Check the [getting started guide](docs/getting-started.md)
-- 🐛 Report issues on [GitHub Issues](https://github.com/gabriel-sisjr/DynamicQueryBuilder/issues)
-- 💬 Join the discussion in [GitHub Discussions](https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions)
+- 🐛 Report issues on [GitHub Issues](https://github.com/gabriel-sisjr/BuildiX/issues)
+- 💬 Join the discussion in [GitHub Discussions](https://github.com/gabriel-sisjr/BuildiX/discussions)
 
 ## 👤 Author
 
