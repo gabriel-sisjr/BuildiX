@@ -59,6 +59,13 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # The build is pinned to the .NET 10 SDK (LTS, see global.json). A new major SDK
+      # (11 is STS) brings a new C# version and new analyzers, which can break a build
+      # that treats warnings as errors. Move to a new major on purpose, not by bump.
+      - dependency-name: dotnet-sdk
+        update-types:
+          - version-update:semver-major
 
   # Commit tooling only (commitlint, husky); nothing here ships with the library.
   - package-ecosystem: npm
