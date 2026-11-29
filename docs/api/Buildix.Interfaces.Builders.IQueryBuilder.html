@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Interface IQueryBuilder | DynamicQueryBuilder </title>
+      <title>Interface IQueryBuilder | Buildix </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Interface IQueryBuilder | DynamicQueryBuilder ">
+      <meta name="title" content="Interface IQueryBuilder | Buildix ">
       
       <meta name="description" content="Defines a builder for constructing SQL queries.">
       <link rel="icon" href="../../favicon.ico">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/DynamicQueryBuilder/new/develop/apiSpec/new?filename=DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder.md&amp;value=---%0Auid%3A%20DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/BuildiX/new/develop/apiSpec/new?filename=Buildix_Interfaces_Builders_IQueryBuilder.md&amp;value=---%0Auid%3A%20Buildix.Interfaces.Builders.IQueryBuilder%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -44,8 +44,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../../index.html">
-            <img id="logo" class="svg" src="../../logo.svg" alt="DynamicQueryBuilder">
-            DynamicQueryBuilder
+            <img id="logo" class="svg" src="../../logo.svg" alt="Buildix">
+            Buildix
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -84,17 +84,17 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder">
+        <article data-uid="Buildix.Interfaces.Builders.IQueryBuilder">
 
 
 
-  <h1 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder" class="text-break">
-Interface IQueryBuilder  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <h1 id="Buildix_Interfaces_Builders_IQueryBuilder" data-uid="Buildix.Interfaces.Builders.IQueryBuilder" class="text-break">
+Interface IQueryBuilder  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="DynamicQueryBuilder.html">DynamicQueryBuilder</a>.<span class="xref">Interfaces</span>.<a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.html">Builders</a></dd></dl>
-  <dl><dt>Assembly</dt><dd>DynamicQueryBuilder.dll</dd></dl>
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Buildix.html">Buildix</a>.<span class="xref">Interfaces</span>.<a class="xref" href="Buildix.Interfaces.Builders.html">Builders</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Buildix.dll</dd></dl>
   </div>
 
   <div class="markdown summary"><p>Defines a builder for constructing SQL queries.</p>
@@ -115,12 +115,12 @@ Interface IQueryBuilder  <a class="header-action link-secondary" title="View sou
 
 
 
-  <h2 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_remarks">Remarks</h2>
+  <h2 id="Buildix_Interfaces_Builders_IQueryBuilder_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>
     Column names, joined tables, join conditions, operator strings and values are inserted into the generated
-    SQL verbatim, and so is the table of <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a>, except that it is converted to upper case.
+    SQL verbatim, and so is the table of <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a>, except that it is converted to upper case.
     Nothing is parameterized, quoted or escaped, and nothing is checked against the metadata given to
-    <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> except the table set by <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a>.
+    <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilderSetup.html#Buildix_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> except the table set by <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a>.
     Do not pass untrusted input to these methods: it allows SQL injection.
     String literals must carry their own quotes, for example <code>"'Alice'"</code>.
 </p>
@@ -131,7 +131,7 @@ Interface IQueryBuilder  <a class="header-action link-secondary" title="View sou
 <p>
     Each clause method changes this instance and returns it. Columns, joins, filters, GROUP BY and ORDER BY
     items are only appended, and there is no way to remove them or reset the builder;
-    <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a> and <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32_">SetLimit(int)</a> replace their value. The generate methods do not
+    <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_FromTable_System_String_">FromTable(string)</a> and <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32_">SetLimit(int)</a> replace their value. The generate methods do not
     change the instance.
 </p>
 </div>
@@ -141,11 +141,11 @@ Interface IQueryBuilder  <a class="header-action link-secondary" title="View sou
 </h2>
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_Columns_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.Columns*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_Columns_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.Columns*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_Columns_System_String___" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.Columns(System.String[])">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_Columns_System_String___" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.Columns(System.String[])">
   Columns(params string[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Specifies the columns to select in the query.
@@ -166,7 +166,7 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -181,11 +181,11 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_ComparisonOperators_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_Buildix_Models_Enums_SqlOperators_ComparisonOperators_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,Buildix.Models.Enums.SqlOperators.ComparisonOperators,System.String)">
   FilterBy(string, ComparisonOperators, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L84"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition to the query using a comparison operator with AND.</p>
@@ -201,7 +201,7 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators.html">ComparisonOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.ComparisonOperators.html">ComparisonOperators</a></dt>
     <dd><p>The comparison operator.</p>
 </dd>
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -211,7 +211,7 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -232,11 +232,11 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_InclusionOperators_System_Collections_Generic_IEnumerable_System_String__" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators,System.Collections.Generic.IEnumerable{System.String})">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_Buildix_Models_Enums_SqlOperators_InclusionOperators_System_Collections_Generic_IEnumerable_System_String__" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,Buildix.Models.Enums.SqlOperators.InclusionOperators,System.Collections.Generic.IEnumerable{System.String})">
   FilterBy(string, InclusionOperators, IEnumerable&lt;string&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L97"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for inclusion operators (IN, NOT IN) with AND.</p>
@@ -252,7 +252,7 @@ When no column is specified, <code>SELECT *</code> is generated.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators.html">InclusionOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.InclusionOperators.html">InclusionOperators</a></dt>
     <dd><p>The inclusion operator.</p>
 </dd>
     <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
@@ -263,7 +263,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -284,11 +284,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_NullOperators_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_Buildix_Models_Enums_SqlOperators_NullOperators_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,Buildix.Models.Enums.SqlOperators.NullOperators)">
   FilterBy(string, NullOperators)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L106"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for null checks with AND.</p>
@@ -304,14 +304,14 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators.html">NullOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.NullOperators.html">NullOperators</a></dt>
     <dd><p>The null operator.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -332,11 +332,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_RangeOperators_System_String_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators,System.String,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_Buildix_Models_Enums_SqlOperators_RangeOperators_System_String_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,Buildix.Models.Enums.SqlOperators.RangeOperators,System.String,System.String)">
   FilterBy(string, RangeOperators, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L117"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for range checks (BETWEEN, NOT BETWEEN) with AND.</p>
@@ -352,7 +352,7 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators.html">RangeOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.RangeOperators.html">RangeOperators</a></dt>
     <dd><p>The range operator.</p>
 </dd>
     <dt><code>start</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -365,7 +365,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -386,11 +386,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_StringOperators_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_Buildix_Models_Enums_SqlOperators_StringOperators_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,Buildix.Models.Enums.SqlOperators.StringOperators,System.String)">
   FilterBy(string, StringOperators, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L129"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition using a string operator (LIKE, ILIKE) with AND.</p>
@@ -406,7 +406,7 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.html">StringOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.StringOperators.html">StringOperators</a></dt>
     <dd><p>The string operator for filtering.</p>
 </dd>
     <dt><code>pattern</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -416,7 +416,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -431,17 +431,17 @@ An empty sequence produces empty parentheses.</p>
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
-    <dd><p>Thrown when <code class="paramref">operator</code> is <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.html#DynamicQueryBuilder_Models_Enums_SqlOperators_StringOperators_CONCAT">CONCAT</a> or not a defined value.</p>
+    <dd><p>Thrown when <code class="paramref">operator</code> is <a class="xref" href="Buildix.Models.Enums.SqlOperators.StringOperators.html#Buildix_Models_Enums_SqlOperators_StringOperators_CONCAT">CONCAT</a> or not a defined value.</p>
 </dd>
   </dl>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_System_String_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,System.String,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FilterBy_System_String_System_String_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FilterBy(System.String,System.String,System.String)">
   FilterBy(string, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L74"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition to the query using a raw string operator with AND.</p>
@@ -467,7 +467,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -482,11 +482,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FromTable*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_FromTable_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FromTable*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.FromTable(System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_FromTable_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.FromTable(System.String)">
   FromTable(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Specifies the table from which to select data.</p>
@@ -506,7 +506,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -517,7 +517,7 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <h4 class="section" id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_FromTable_System_String__remarks">Remarks</h4>
+  <h4 class="section" id="Buildix_Interfaces_Builders_IQueryBuilder_FromTable_System_String__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>The name is converted with <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string.toupper#system-string-toupper">ToUpper()</a>, which uses the current culture, and is
 emitted without quotes. Calling it again replaces the table.</p>
 </div>
@@ -525,11 +525,11 @@ emitted without quotes. Calling it again replaces the table.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql">
   GenerateFormattedSql()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L252"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L252"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Generates a formatted SQL query with line breaks and indentation.</p>
@@ -554,7 +554,7 @@ emitted without quotes. Calling it again replaces the table.</p>
 
 
 
-  <h4 class="section" id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql_remarks">Remarks</h4>
+  <h4 class="section" id="Buildix_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Lines are separated by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.environment.newline">NewLine</a>, so the output differs between Windows and other
 systems. Joins, and every filter after the first, are indented by two spaces.</p>
 </div>
@@ -562,18 +562,18 @@ systems. Joins, and every filter after the first, are indented by two spaces.</p
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Thrown when <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> was not called, or when the table is undefined or not
+    <dd><p>Thrown when <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilderSetup.html#Buildix_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> was not called, or when the table is undefined or not
 present in the provided database information.</p>
 </dd>
   </dl>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateSql_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateSql*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_GenerateSql_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GenerateSql*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateSql" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateSql">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_GenerateSql" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GenerateSql">
   GenerateSql()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L238"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L238"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Generates the complete SQL query string based on the specified clauses.</p>
@@ -602,18 +602,18 @@ present in the provided database information.</p>
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>Thrown when <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> was not called, or when the table is undefined or not
+    <dd><p>Thrown when <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilderSetup.html#Buildix_Interfaces_Builders_IQueryBuilderSetup_Setup_System_Collections_Generic_Dictionary_System_String_System_Collections_Generic_List_System_String___">Setup(Dictionary&lt;string, List&lt;string&gt;&gt;)</a> was not called, or when the table is undefined or not
 present in the provided database information.</p>
 </dd>
   </dl>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GroupBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GroupBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_GroupBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GroupBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GroupBy_System_String___" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GroupBy(System.String[])">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_GroupBy_System_String___" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.GroupBy(System.String[])">
   GroupBy(params string[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L200"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L200"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Specifies the GROUP BY clause for the query.</p>
@@ -633,7 +633,7 @@ present in the provided database information.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -648,11 +648,11 @@ present in the provided database information.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_Join_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.Join*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_Join_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.Join*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_Join_DynamicQueryBuilder_Models_Enums_SqlOperators_JoinOperators_System_String_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.Join(DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators,System.String,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_Join_Buildix_Models_Enums_SqlOperators_JoinOperators_System_String_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.Join(Buildix.Models.Enums.SqlOperators.JoinOperators,System.String,System.String)">
   Join(JoinOperators, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L65"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a JOIN clause to the query, emitted as <code>{join type} {table} ON {condition}</code>.</p>
@@ -665,8 +665,8 @@ present in the provided database information.</p>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>type</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html">JoinOperators</a></dt>
-    <dd><p>The type of join represented by a <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html">JoinOperators</a> enum.</p>
+    <dt><code>type</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.JoinOperators.html">JoinOperators</a></dt>
+    <dd><p>The type of join represented by a <a class="xref" href="Buildix.Models.Enums.SqlOperators.JoinOperators.html">JoinOperators</a> enum.</p>
 </dd>
     <dt><code>table</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The table to join, emitted verbatim.</p>
@@ -678,7 +678,7 @@ present in the provided database information.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -689,12 +689,12 @@ present in the provided database information.</p>
 
 
 
-  <h4 class="section" id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_Join_DynamicQueryBuilder_Models_Enums_SqlOperators_JoinOperators_System_String_System_String__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>Known issues: <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html#DynamicQueryBuilder_Models_Enums_SqlOperators_JoinOperators_CROSS_JOIN">CROSS_JOIN</a> is also emitted with <code>ON</code>, which standard SQL
-does not allow for a cross join. <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html#DynamicQueryBuilder_Models_Enums_SqlOperators_JoinOperators_SELF_JOIN">SELF_JOIN</a> is emitted as <code>SELF JOIN</code>,
+  <h4 class="section" id="Buildix_Interfaces_Builders_IQueryBuilder_Join_Buildix_Models_Enums_SqlOperators_JoinOperators_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Known issues: <a class="xref" href="Buildix.Models.Enums.SqlOperators.JoinOperators.html#Buildix_Models_Enums_SqlOperators_JoinOperators_CROSS_JOIN">CROSS_JOIN</a> is also emitted with <code>ON</code>, which standard SQL
+does not allow for a cross join. <a class="xref" href="Buildix.Models.Enums.SqlOperators.JoinOperators.html#Buildix_Models_Enums_SqlOperators_JoinOperators_SELF_JOIN">SELF_JOIN</a> is emitted as <code>SELF JOIN</code>,
 which is not an SQL join type: PostgreSQL and MySQL read <code>SELF</code> as an alias for the FROM table, so the
 query fails when the condition names the FROM table and otherwise runs as a plain inner join.
-<a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html#DynamicQueryBuilder_Models_Enums_SqlOperators_JoinOperators_FULL_JOIN">FULL_JOIN</a> does not exist in MySQL, which reads the text as an alias plus a
+<a class="xref" href="Buildix.Models.Enums.SqlOperators.JoinOperators.html#Buildix_Models_Enums_SqlOperators_JoinOperators_FULL_JOIN">FULL_JOIN</a> does not exist in MySQL, which reads the text as an alias plus a
 plain join, or fails.</p>
 </div>
 
@@ -707,11 +707,11 @@ plain join, or fails.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_ComparisonOperators_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_Buildix_Models_Enums_SqlOperators_ComparisonOperators_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,Buildix.Models.Enums.SqlOperators.ComparisonOperators,System.String)">
   OrFilterBy(string, ComparisonOperators, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L148"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition to the query using a comparison operator with OR.</p>
@@ -727,7 +727,7 @@ plain join, or fails.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators.html">ComparisonOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.ComparisonOperators.html">ComparisonOperators</a></dt>
     <dd><p>The comparison operator.</p>
 </dd>
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -737,7 +737,7 @@ plain join, or fails.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -758,11 +758,11 @@ plain join, or fails.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_InclusionOperators_System_Collections_Generic_IEnumerable_System_String__" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators,System.Collections.Generic.IEnumerable{System.String})">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_Buildix_Models_Enums_SqlOperators_InclusionOperators_System_Collections_Generic_IEnumerable_System_String__" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,Buildix.Models.Enums.SqlOperators.InclusionOperators,System.Collections.Generic.IEnumerable{System.String})">
   OrFilterBy(string, InclusionOperators, IEnumerable&lt;string&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L161"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for inclusion operators (IN, NOT IN) with OR.</p>
@@ -778,7 +778,7 @@ plain join, or fails.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators.html">InclusionOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.InclusionOperators.html">InclusionOperators</a></dt>
     <dd><p>The inclusion operator.</p>
 </dd>
     <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
@@ -789,7 +789,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -810,11 +810,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_NullOperators_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_Buildix_Models_Enums_SqlOperators_NullOperators_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,Buildix.Models.Enums.SqlOperators.NullOperators)">
   OrFilterBy(string, NullOperators)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L170"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L170"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for null checks with OR.</p>
@@ -830,14 +830,14 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators.html">NullOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.NullOperators.html">NullOperators</a></dt>
     <dd><p>The null operator.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -858,11 +858,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_RangeOperators_System_String_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators,System.String,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_Buildix_Models_Enums_SqlOperators_RangeOperators_System_String_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,Buildix.Models.Enums.SqlOperators.RangeOperators,System.String,System.String)">
   OrFilterBy(string, RangeOperators, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L181"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L181"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition for range checks (BETWEEN, NOT BETWEEN) with OR.</p>
@@ -878,7 +878,7 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators.html">RangeOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.RangeOperators.html">RangeOperators</a></dt>
     <dd><p>The range operator.</p>
 </dd>
     <dt><code>start</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -891,7 +891,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -912,11 +912,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_StringOperators_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_Buildix_Models_Enums_SqlOperators_StringOperators_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,Buildix.Models.Enums.SqlOperators.StringOperators,System.String)">
   OrFilterBy(string, StringOperators, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L193"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition using a string operator (LIKE, ILIKE) with OR.</p>
@@ -932,7 +932,7 @@ An empty sequence produces empty parentheses.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name.</p>
 </dd>
-    <dt><code>operator</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.html">StringOperators</a></dt>
+    <dt><code>operator</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.StringOperators.html">StringOperators</a></dt>
     <dd><p>The string operator for filtering.</p>
 </dd>
     <dt><code>pattern</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
@@ -942,7 +942,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -957,17 +957,17 @@ An empty sequence produces empty parentheses.</p>
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
-    <dd><p>Thrown when <code class="paramref">operator</code> is <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.html#DynamicQueryBuilder_Models_Enums_SqlOperators_StringOperators_CONCAT">CONCAT</a> or not a defined value.</p>
+    <dd><p>Thrown when <code class="paramref">operator</code> is <a class="xref" href="Buildix.Models.Enums.SqlOperators.StringOperators.html#Buildix_Models_Enums_SqlOperators_StringOperators_CONCAT">CONCAT</a> or not a defined value.</p>
 </dd>
   </dl>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_System_String_System_String_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,System.String,System.String)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrFilterBy_System_String_System_String_System_String_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrFilterBy(System.String,System.String,System.String)">
   OrFilterBy(string, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L138"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a filter condition to the query using a raw string operator with OR.</p>
@@ -993,7 +993,7 @@ An empty sequence produces empty parentheses.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -1008,11 +1008,11 @@ An empty sequence produces empty parentheses.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrderBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrderBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrderBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrderBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrderBy_System_String_DynamicQueryBuilder_Models_Enums_SqlOperators_OrderDirection_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrderBy(System.String,DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrderBy_System_String_Buildix_Models_Enums_SqlOperators_OrderDirection_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrderBy(System.String,Buildix.Models.Enums.SqlOperators.OrderDirection)">
   OrderBy(string, OrderDirection)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L217"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L217"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Specifies the ORDER BY clause for a single column with a specified direction,
@@ -1030,14 +1030,14 @@ The direction is not validated: an undefined value is emitted as its number.</p>
     <dt><code>column</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The column name to order by, emitted verbatim.</p>
 </dd>
-    <dt><code>direction</code> <a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection.html">OrderDirection</a></dt>
+    <dt><code>direction</code> <a class="xref" href="Buildix.Models.Enums.SqlOperators.OrderDirection.html">OrderDirection</a></dt>
     <dd><p>The direction of ordering.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -1052,11 +1052,11 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrderBy_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrderBy*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_OrderBy_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrderBy*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_OrderBy_System_String___" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.OrderBy(System.String[])">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_OrderBy_System_String___" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.OrderBy(System.String[])">
   OrderBy(params string[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L207"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L207"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Specifies the ORDER BY clause for the query using default ordering.</p>
@@ -1076,7 +1076,7 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -1091,11 +1091,11 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 
 
 
-  <a id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_SetLimit_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.SetLimit*"></a>
+  <a id="Buildix_Interfaces_Builders_IQueryBuilder_SetLimit_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.SetLimit*"></a>
 
-  <h3 id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32_" data-uid="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.SetLimit(System.Int32)">
+  <h3 id="Buildix_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32_" data-uid="Buildix.Interfaces.Builders.IQueryBuilder.SetLimit(System.Int32)">
   SetLimit(int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L228"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L228"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Limits the number of records returned by the query.</p>
@@ -1115,7 +1115,7 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
+    <dt><a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html">IQueryBuilder</a></dt>
     <dd><p>The current IQueryBuilder instance.</p>
 </dd>
   </dl>
@@ -1126,9 +1126,9 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 
 
 
-  <h4 class="section" id="DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>The value is not validated. <a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateSql">GenerateSql()</a> omits the LIMIT clause when it is 0, while
-<a class="xref" href="DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html#DynamicQueryBuilder_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql">GenerateFormattedSql()</a> emits <code>LIMIT 0</code>. Calling it again replaces the value.</p>
+  <h4 class="section" id="Buildix_Interfaces_Builders_IQueryBuilder_SetLimit_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The value is not validated. <a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_GenerateSql">GenerateSql()</a> omits the LIMIT clause when it is 0, while
+<a class="xref" href="Buildix.Interfaces.Builders.IQueryBuilder.html#Buildix_Interfaces_Builders_IQueryBuilder_GenerateFormattedSql">GenerateFormattedSql()</a> emits <code>LIMIT 0</code>. Calling it again replaces the value.</p>
 </div>
 
 
@@ -1138,7 +1138,7 @@ The direction is not validated: an undefined value is emitted as its number.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Interfaces/Builders/IQueryBuilder.cs/#L28" class="edit-link">Edit this page</a>
+          <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/src/Buildix/Interfaces/Builders/IQueryBuilder.cs/#L28" class="edit-link">Edit this page</a>
         </div>
 
 

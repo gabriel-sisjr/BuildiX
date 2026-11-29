@@ -1,6 +1,6 @@
 {
   "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
-  "source_base_path": "/home/runner/work/DynamicQueryBuilder/DynamicQueryBuilder",
+  "source_base_path": "/home/runner/work/BuildiX/BuildiX",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -13,394 +13,394 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Builders.QueryBuilder.yml",
+      "source_relative_path": "docs/api/Buildix.Builders.QueryBuilder.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Builders.QueryBuilder.html"
+          "relative_path": "docs/api/Buildix.Builders.QueryBuilder.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Builders.QueryBuilder",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Builders.QueryBuilder.yml\" sourcestartlinenumber=\"1\">Implements the IQueryBuilder interface to build SQL queries fluently.</p>\n"
+      "Title": "Buildix.Builders.QueryBuilder",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Builders.QueryBuilder.yml\" sourcestartlinenumber=\"1\">Implements the IQueryBuilder interface to build SQL queries fluently.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Builders.yml",
+      "source_relative_path": "docs/api/Buildix.Builders.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Builders.html"
+          "relative_path": "docs/api/Buildix.Builders.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Builders",
+      "Title": "Buildix.Builders",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Drivers.DriversFactory.yml",
+      "source_relative_path": "docs/api/Buildix.Drivers.DriversFactory.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Drivers.DriversFactory.html"
+          "relative_path": "docs/api/Buildix.Drivers.DriversFactory.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Drivers.DriversFactory",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Drivers.DriversFactory.yml\" sourcestartlinenumber=\"1\">Factory class for creating database connections and metadata queries.</p>\n"
+      "Title": "Buildix.Drivers.DriversFactory",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Drivers.DriversFactory.yml\" sourcestartlinenumber=\"1\">Factory class for creating database connections and metadata queries.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Drivers.yml",
+      "source_relative_path": "docs/api/Buildix.Drivers.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Drivers.html"
+          "relative_path": "docs/api/Buildix.Drivers.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Drivers",
+      "Title": "Buildix.Drivers",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.DynamicQueryBuilderModule.yml",
+      "source_relative_path": "docs/api/Buildix.DynamicQueryBuilderModule.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.DynamicQueryBuilderModule.html"
+          "relative_path": "docs/api/Buildix.DynamicQueryBuilderModule.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.DynamicQueryBuilderModule",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.DynamicQueryBuilderModule.yml\" sourcestartlinenumber=\"1\">Module for adding Dynamic Query Builder services.</p>\n"
+      "Title": "Buildix.DynamicQueryBuilderModule",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.DynamicQueryBuilderModule.yml\" sourcestartlinenumber=\"1\">Module for adding Dynamic Query Builder services.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.yml",
+      "source_relative_path": "docs/api/Buildix.Interfaces.Builders.IQueryBuilder.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.html"
+          "relative_path": "docs/api/Buildix.Interfaces.Builders.IQueryBuilder.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.yml\" sourcestartlinenumber=\"1\">Defines a builder for constructing SQL queries.</p>\n"
+      "Title": "Buildix.Interfaces.Builders.IQueryBuilder",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Interfaces.Builders.IQueryBuilder.yml\" sourcestartlinenumber=\"1\">Defines a builder for constructing SQL queries.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.yml",
+      "source_relative_path": "docs/api/Buildix.Interfaces.Builders.IQueryBuilderSetup.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.html"
+          "relative_path": "docs/api/Buildix.Interfaces.Builders.IQueryBuilderSetup.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.yml\" sourcestartlinenumber=\"1\">Provides the initial setup functionality for the dynamic query builder.\n<xref href=\"DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateSql\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"DynamicQueryBuilder.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql\" data-throw-if-not-resolved=\"false\"></xref> require\n<xref href=\"DynamicQueryBuilder.Interfaces.Builders.IQueryBuilderSetup.Setup(System.Collections.Generic.Dictionary%7bSystem.String%2cSystem.Collections.Generic.List%7bSystem.String%7d%7d)\" data-throw-if-not-resolved=\"false\"></xref> to have been called first.</p>\n"
+      "Title": "Buildix.Interfaces.Builders.IQueryBuilderSetup",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Interfaces.Builders.IQueryBuilderSetup.yml\" sourcestartlinenumber=\"1\">Provides the initial setup functionality for the dynamic query builder.\n<xref href=\"Buildix.Interfaces.Builders.IQueryBuilder.GenerateSql\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"Buildix.Interfaces.Builders.IQueryBuilder.GenerateFormattedSql\" data-throw-if-not-resolved=\"false\"></xref> require\n<xref href=\"Buildix.Interfaces.Builders.IQueryBuilderSetup.Setup(System.Collections.Generic.Dictionary%7bSystem.String%2cSystem.Collections.Generic.List%7bSystem.String%7d%7d)\" data-throw-if-not-resolved=\"false\"></xref> to have been called first.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.yml",
+      "source_relative_path": "docs/api/Buildix.Interfaces.Builders.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Builders.html"
+          "relative_path": "docs/api/Buildix.Interfaces.Builders.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Interfaces.Builders",
+      "Title": "Buildix.Interfaces.Builders",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Helpers.IGetDatabaseMetaData.yml",
+      "source_relative_path": "docs/api/Buildix.Interfaces.Helpers.IGetDatabaseMetaData.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Helpers.IGetDatabaseMetaData.html"
+          "relative_path": "docs/api/Buildix.Interfaces.Helpers.IGetDatabaseMetaData.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Interfaces.Helpers.IGetDatabaseMetaData",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Interfaces.Helpers.IGetDatabaseMetaData.yml\" sourcestartlinenumber=\"1\">Interface for getting database metadata.</p>\n"
+      "Title": "Buildix.Interfaces.Helpers.IGetDatabaseMetaData",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Interfaces.Helpers.IGetDatabaseMetaData.yml\" sourcestartlinenumber=\"1\">Interface for getting database metadata.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Helpers.yml",
+      "source_relative_path": "docs/api/Buildix.Interfaces.Helpers.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Interfaces.Helpers.html"
+          "relative_path": "docs/api/Buildix.Interfaces.Helpers.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Interfaces.Helpers",
+      "Title": "Buildix.Interfaces.Helpers",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.Helpers.Databases.DatabaseDriver.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.Helpers.Databases.DatabaseDriver.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.Helpers.Databases.DatabaseDriver.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.Helpers.Databases.DatabaseDriver.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.Helpers.Databases.DatabaseDriver",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.Helpers.Databases.DatabaseDriver.yml\" sourcestartlinenumber=\"1\">Database drivers for reading table metadata.</p>\n"
+      "Title": "Buildix.Models.Enums.Helpers.Databases.DatabaseDriver",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.Helpers.Databases.DatabaseDriver.yml\" sourcestartlinenumber=\"1\">Database drivers for reading table metadata.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.Helpers.Databases.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.Helpers.Databases.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.Helpers.Databases.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.Helpers.Databases.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.Helpers.Databases",
+      "Title": "Buildix.Models.Enums.Helpers.Databases",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.ArithmeticOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.ArithmeticOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators.yml\" sourcestartlinenumber=\"1\">Represents the arithmetic operators in SQL.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.ArithmeticOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.ArithmeticOperators.yml\" sourcestartlinenumber=\"1\">Represents the arithmetic operators in SQL.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.ComparisonOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.ComparisonOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.ComparisonOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL comparison operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.ComparisonOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.ComparisonOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL comparison operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.FilterClause.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.FilterClause.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.FilterClause.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.FilterClause.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.FilterClause",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.FilterClause.yml\" sourcestartlinenumber=\"1\">Represents a filter clause in SQL.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.FilterClause",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.FilterClause.yml\" sourcestartlinenumber=\"1\">Represents a filter clause in SQL.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.InclusionOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.InclusionOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.InclusionOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL inclusion operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.InclusionOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.InclusionOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL inclusion operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.JoinOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.JoinOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.JoinOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL join operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.JoinOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.JoinOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL join operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.LogicalOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.LogicalOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.LogicalOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.LogicalOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.LogicalOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.LogicalOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL logical operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.LogicalOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.LogicalOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL logical operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.NullOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.NullOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.NullOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL null operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.NullOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.NullOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL null operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.OrderDirection.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.OrderDirection.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.OrderDirection.yml\" sourcestartlinenumber=\"1\">Specifies the order direction for ordering clauses.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.OrderDirection",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.OrderDirection.yml\" sourcestartlinenumber=\"1\">Specifies the order direction for ordering clauses.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.RangeOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.RangeOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.RangeOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL range operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.RangeOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.RangeOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL range operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.SetOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.SetOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.SetOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.SetOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.SetOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.SetOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL set operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.SetOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.SetOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL set operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.StringOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.StringOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.StringOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL string operators.</p>\n"
+      "Title": "Buildix.Models.Enums.SqlOperators.StringOperators",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Enums.SqlOperators.StringOperators.yml\" sourcestartlinenumber=\"1\">Represents SQL string operators.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Enums.SqlOperators.html"
+          "relative_path": "docs/api/Buildix.Models.Enums.SqlOperators.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Enums.SqlOperators",
+      "Title": "Buildix.Models.Enums.SqlOperators",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.DatabaseTablesMetaData.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Helpers.DatabaseTablesMetaData.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.DatabaseTablesMetaData.html"
+          "relative_path": "docs/api/Buildix.Models.Helpers.DatabaseTablesMetaData.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Helpers.DatabaseTablesMetaData",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Helpers.DatabaseTablesMetaData.yml\" sourcestartlinenumber=\"1\">Represents the metadata of one table column, as read from one row of the catalog query returned by\n<xref href=\"DynamicQueryBuilder.Drivers.DriversFactory.GetMetadataQuery(DynamicQueryBuilder.Models.Enums.Helpers.Databases.DatabaseDriver)\" data-throw-if-not-resolved=\"false\"></xref>: name, data type and foreign key\nreference. The schema and table are the keys under which the column is returned.</p>\n"
+      "Title": "Buildix.Models.Helpers.DatabaseTablesMetaData",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Helpers.DatabaseTablesMetaData.yml\" sourcestartlinenumber=\"1\">Represents the metadata of one table column, as read from one row of the catalog query returned by\n<xref href=\"Buildix.Drivers.DriversFactory.GetMetadataQuery(Buildix.Models.Enums.Helpers.Databases.DatabaseDriver)\" data-throw-if-not-resolved=\"false\"></xref>: name, data type and foreign key\nreference. The schema and table are the keys under which the column is returned.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.DynamicQueryBuilderSettings.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Helpers.DynamicQueryBuilderSettings.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.DynamicQueryBuilderSettings.html"
+          "relative_path": "docs/api/Buildix.Models.Helpers.DynamicQueryBuilderSettings.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Helpers.DynamicQueryBuilderSettings",
-      "Summary": "<p sourcefile=\"docs/api/DynamicQueryBuilder.Models.Helpers.DynamicQueryBuilderSettings.yml\" sourcestartlinenumber=\"1\">Configuration Object to initialize the library.</p>\n"
+      "Title": "Buildix.Models.Helpers.DynamicQueryBuilderSettings",
+      "Summary": "<p sourcefile=\"docs/api/Buildix.Models.Helpers.DynamicQueryBuilderSettings.yml\" sourcestartlinenumber=\"1\">Configuration Object to initialize the library.</p>\n"
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.yml",
+      "source_relative_path": "docs/api/Buildix.Models.Helpers.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.Models.Helpers.html"
+          "relative_path": "docs/api/Buildix.Models.Helpers.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder.Models.Helpers",
+      "Title": "Buildix.Models.Helpers",
       "Summary": null
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "docs/api/DynamicQueryBuilder.yml",
+      "source_relative_path": "docs/api/Buildix.yml",
       "output": {
         ".html": {
-          "relative_path": "docs/api/DynamicQueryBuilder.html"
+          "relative_path": "docs/api/Buildix.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "DynamicQueryBuilder",
+      "Title": "Buildix",
       "Summary": null
     },
     {

@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>DynamicQueryBuilder | DynamicQueryBuilder </title>
+      <title>Buildix | Buildix </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="DynamicQueryBuilder | DynamicQueryBuilder ">
+      <meta name="title" content="Buildix | Buildix ">
       
       
       <link rel="icon" href="favicon.ico">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/index.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/BuildiX/blob/develop/index.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -44,8 +44,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="index.html">
-            <img id="logo" class="svg" src="logo.svg" alt="DynamicQueryBuilder">
-            DynamicQueryBuilder
+            <img id="logo" class="svg" src="logo.svg" alt="Buildix">
+            Buildix
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -71,18 +71,18 @@
         </div>
 
         <article data-uid="">
-<h1 id="dynamicquerybuilder">DynamicQueryBuilder</h1>
+<h1 id="buildix">Buildix</h1>
 
-<p><a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
-<a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/LICENSE"><img src="https://img.shields.io/badge/License-AGPL-blue.svg" alt="License"></a></p>
+<p><a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a></p>
 <p>A .NET library for building SQL <code>SELECT</code> statements with a fluent API, plus a reader that lists the tables and columns of a database.</p>
+<p>Buildix was called DynamicQueryBuilder until November 2026. The GitHub repository was renamed to <code>BuildiX</code> at the same time. Links to the old repository address redirect, but the old documentation site address doesn't: the site is now at <a href="https://gabriel-sisjr.github.io/BuildiX/">https://gabriel-sisjr.github.io/BuildiX/</a>.</p>
 <div class="WARNING">
 <h5>Warning</h5>
 <p><strong>Pre-alpha: don't use it in production.</strong></p>
 <ul>
-<li><strong>Not on NuGet.</strong> The library isn't published. The <code>DynamicQueryBuilder</code> package on nuget.org is an unrelated project.</li>
+<li><strong>Not on NuGet.</strong> Buildix isn't published yet. The <code>DynamicQueryBuilder</code> package on nuget.org is an unrelated project, not an older version of this library.</li>
 <li><strong>The API will change.</strong> A rewrite is planned, and nothing here is stable.</li>
-<li><strong>No protection against SQL injection.</strong> Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md">security policy</a>.</li>
+<li><strong>No protection against SQL injection.</strong> Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/SECURITY.md">security policy</a>.</li>
 <li><strong>Almost no validation.</strong> The only check on names is that the upper-cased <code>FROM</code> table is a key of the map passed to <code>Setup</code>. The column lists in that map are never read, and columns, joined tables, conditions and values aren't checked.</li>
 </ul>
 </div>
@@ -131,9 +131,10 @@
 <li>The reader returns schema → table → columns, in the database's own casing. That isn't the shape <code>Setup</code> takes, so you build the <code>Setup</code> map yourself.</li>
 </ul>
 <h2 id="-documentation">📚 Documentation</h2>
-<p><a href="docs/getting-started.html">Getting started</a> shows how to try the library from a clone of the repository, register it and build queries. The <a class="xref" href="docs/api/DynamicQueryBuilder.Builders.QueryBuilder.html">API reference</a> is generated from the source code.</p>
+<p><a href="docs/getting-started.html">Getting started</a> shows how to try the library from a clone of the repository, register it and build queries. The <a class="xref" href="docs/api/Buildix.Builders.QueryBuilder.html">API reference</a> is generated from the source code.</p>
+<p>Notable changes are listed in the <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/CHANGELOG.md">changelog</a>. Nothing has been released yet.</p>
 <h2 id="-examples">💡 Examples</h2>
-<p>The repository's <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/tree/develop/examples">examples</a> folder has two projects. Both are part of <code>DynamicQueryBuilder.sln</code> and reference the library project directly. See <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/examples/README.md">examples/README.md</a> for how to run them.</p>
+<p>The repository's <a href="https://github.com/gabriel-sisjr/BuildiX/tree/develop/examples">examples</a> folder has two projects. Both are part of <code>Buildix.sln</code> and reference the library project directly. See <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/examples/README.md">examples/README.md</a> for how to run them.</p>
 <ul>
 <li><code>ClientWebAPI</code>: an ASP.NET Core API that returns the metadata reader's output over HTTP. It has no authentication, so run it locally only. It needs a PostgreSQL connection string under <code>ConnectionStrings:DynamicQueryBuilder</code>: run <code>dotnet user-secrets set &quot;ConnectionStrings:DynamicQueryBuilder&quot; &quot;&lt;value&gt;&quot;</code> in <code>examples/ClientWebAPI/ClientWebAPI</code>, or set the <code>ConnectionStrings__DynamicQueryBuilder</code> environment variable. Without it, the app stops at startup.</li>
 <li><code>ConsoleClient</code>: a placeholder that prints &quot;Hello, World!&quot;. It doesn't use the library yet.</li>
@@ -149,24 +150,22 @@
 <li>[ ] Working metadata readers: real primary keys, composite foreign keys and a MySQL query that runs</li>
 <li>[ ] Tests that run the generated SQL against real databases</li>
 <li>[ ] More documentation and complete examples</li>
-<li>[ ] A first pre-release on NuGet, under a different package ID</li>
+<li>[ ] A first pre-release on NuGet, as <code>Buildix</code></li>
 <li>[ ] SQL Server support before 1.0</li>
-<li>[ ] Target frameworks <code>net10.0</code> and <code>net8.0</code>, plus <code>netstandard2.0</code> for the core</li>
+<li>[x] Target frameworks <code>net10.0</code> and <code>net8.0</code></li>
+<li>[ ] <code>netstandard2.0</code> as an additional target for the core</li>
 </ul>
 <h2 id="-contributing">🤝 Contributing</h2>
-<p>Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.</p>
+<p>Contributions are welcome. <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/CONTRIBUTING.md">CONTRIBUTING.md</a> explains the prerequisites, the build and test commands, the branch model and the commit and pull request conventions. For anything larger than a small fix, open an issue first to discuss what you would like to change.</p>
+<p>Everyone who takes part follows the <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/CODE_OF_CONDUCT.md">Code of Conduct</a>.</p>
 <h2 id="-license">📝 License</h2>
-<p>This project is licensed under:</p>
-<ul>
-<li><strong>AGPL-3.0</strong> license for open-source and personal projects</li>
-<li><strong>Commercial License</strong> for commercial use (Contact gabriel.sistemasjr@gmail.com for details)</li>
-</ul>
+<p>MIT, see <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/LICENSE">LICENSE</a>.</p>
 <h2 id="-support">💬 Support</h2>
 <p>If you need help or have questions:</p>
 <ul>
 <li>📚 Check the <a href="docs/getting-started.html">getting started guide</a></li>
-<li>🐛 Report issues on <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/issues">GitHub Issues</a></li>
-<li>💬 Join the discussion in <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/discussions">GitHub Discussions</a></li>
+<li>🐛 Report issues on <a href="https://github.com/gabriel-sisjr/BuildiX/issues">GitHub Issues</a></li>
+<li>💬 Join the discussion in <a href="https://github.com/gabriel-sisjr/BuildiX/discussions">GitHub Discussions</a></li>
 </ul>
 <h2 id="-author">👤 Author</h2>
 <p>Created and maintained by <a href="https://github.com/gabriel-sisjr">Gabriel Santana</a>.</p>
@@ -176,7 +175,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/index.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/index.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

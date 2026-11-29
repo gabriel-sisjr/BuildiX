@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Enum ArithmeticOperators | DynamicQueryBuilder </title>
+      <title>Namespace Buildix.Models.Helpers | Buildix </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Enum ArithmeticOperators | DynamicQueryBuilder ">
+      <meta name="title" content="Namespace Buildix.Models.Helpers | Buildix ">
       
-      <meta name="description" content="Represents the arithmetic operators in SQL.">
+      
       <link rel="icon" href="../../favicon.ico">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/DynamicQueryBuilder/new/develop/apiSpec/new?filename=DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators.md&amp;value=---%0Auid%3A%20DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -44,8 +44,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../../index.html">
-            <img id="logo" class="svg" src="../../logo.svg" alt="DynamicQueryBuilder">
-            DynamicQueryBuilder
+            <img id="logo" class="svg" src="../../logo.svg" alt="Buildix">
+            Buildix
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -84,70 +84,33 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators">
+        <article data-uid="Buildix.Models.Helpers">
 
+  <h1 id="Buildix_Models_Helpers" data-uid="Buildix.Models.Helpers" class="text-break">Namespace Buildix.Models.Helpers</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
 
-
-
-  <h1 id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators" data-uid="DynamicQueryBuilder.Models.Enums.SqlOperators.ArithmeticOperators" class="text-break">
-Enum ArithmeticOperators  <a class="header-action link-secondary" title="View source" href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Models/Enums/SqlOperators/ArithmeticOperators.cs/#L7"><i class="bi bi-code-slash"></i></a>
-  </h1>
-
-  <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="DynamicQueryBuilder.html">DynamicQueryBuilder</a>.<span class="xref">Models</span>.<span class="xref">Enums</span>.<a class="xref" href="DynamicQueryBuilder.Models.Enums.SqlOperators.html">SqlOperators</a></dd></dl>
-  <dl><dt>Assembly</dt><dd>DynamicQueryBuilder.dll</dd></dl>
-  </div>
-
-  <div class="markdown summary"><p>Represents the arithmetic operators in SQL.</p>
-</div>
-  <div class="markdown conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum ArithmeticOperators</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-  <h2 id="fields">Fields
-</h2>
-  <dl class="parameters">
-    <dt id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_ADDITION"><code>ADDITION = 0</code></dt>
-  
-  <dd><p>Addition (+)</p>
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Buildix.Models.Helpers.DatabaseTablesMetaData.html">DatabaseTablesMetaData</a></dt>
+      <dd><p>Represents the metadata of one table column, as read from one row of the catalog query returned by
+<a class="xref" href="Buildix.Drivers.DriversFactory.html#Buildix_Drivers_DriversFactory_GetMetadataQuery_Buildix_Models_Enums_Helpers_Databases_DatabaseDriver_">GetMetadataQuery(DatabaseDriver)</a>: name, data type and foreign key
+reference. The schema and table are the keys under which the column is returned.</p>
 </dd>
-    <dt id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_DIVISION"><code>DIVISION = 3</code></dt>
-  
-  <dd><p>Division (/)</p>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Buildix.Models.Helpers.DynamicQueryBuilderSettings.html">DynamicQueryBuilderSettings</a></dt>
+      <dd><p>Configuration Object to initialize the library.</p>
 </dd>
-    <dt id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_MODULO"><code>MODULO = 4</code></dt>
-  
-  <dd><p>Modulo (%) - Remainder of division</p>
-</dd>
-    <dt id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_MULTIPLICATION"><code>MULTIPLICATION = 2</code></dt>
-  
-  <dd><p>Multiplication (*)</p>
-</dd>
-    <dt id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_SUBTRACTION"><code>SUBTRACTION = 1</code></dt>
-  
-  <dd><p>Subtraction (-)</p>
-</dd>
-  </dl>
+    </dl>
 
-
-  <h2 id="DynamicQueryBuilder_Models_Enums_SqlOperators_ArithmeticOperators_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>Not used by the query builder yet: no method accepts these values.</p>
-</div>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/src/DynamicQueryBuilder/Models/Enums/SqlOperators/ArithmeticOperators.cs/#L7" class="edit-link">Edit this page</a>
         </div>
 
 

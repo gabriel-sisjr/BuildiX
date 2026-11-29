@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Getting Started | DynamicQueryBuilder </title>
+      <title>Getting Started | Buildix </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Getting Started | DynamicQueryBuilder ">
+      <meta name="title" content="Getting Started | Buildix ">
       
       
       <link rel="icon" href="../favicon.ico">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/gabriel-sisjr/BuildiX/blob/develop/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -44,8 +44,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="DynamicQueryBuilder">
-            DynamicQueryBuilder
+            <img id="logo" class="svg" src="../logo.svg" alt="Buildix">
+            Buildix
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -91,31 +91,31 @@
 <h5>Warning</h5>
 <p><strong>Pre-alpha: don't use it in production.</strong></p>
 <ul>
-<li><strong>Not on NuGet.</strong> The library isn't published. The <code>DynamicQueryBuilder</code> package on nuget.org is an unrelated project.</li>
+<li><strong>Not on NuGet.</strong> Buildix isn't published yet. The <code>DynamicQueryBuilder</code> package on nuget.org is an unrelated project, not an older version of this library.</li>
 <li><strong>The API will change.</strong> A rewrite is planned, and nothing here is stable.</li>
-<li><strong>No protection against SQL injection.</strong> Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/SECURITY.md">security policy</a>.</li>
+<li><strong>No protection against SQL injection.</strong> Values, identifiers (table and column names), join conditions and operators are concatenated into the SQL text, with no parameters and no escaping. Never pass untrusted input. See the <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/SECURITY.md">security policy</a>.</li>
 <li><strong>Almost no validation.</strong> The only check on names is that the upper-cased <code>FROM</code> table is a key of the map passed to <code>Setup</code>. The column lists in that map are never read, and columns, joined tables, conditions and values aren't checked.</li>
 </ul>
 </div>
 <h2 id="-installation">📦 Installation</h2>
-<p>DynamicQueryBuilder is not published on NuGet yet. The <code>DynamicQueryBuilder</code> package on nuget.org belongs to an unrelated project, so don't install it expecting this library.</p>
-<p>To try it, clone the repository and add a project reference to <code>src/DynamicQueryBuilder/DynamicQueryBuilder.csproj</code>. The library targets <code>net8.0</code> and <code>net9.0</code>. From the folder that contains both the clone and your project:</p>
-<pre><code class="lang-bash">git clone https://github.com/gabriel-sisjr/DynamicQueryBuilder.git
-dotnet add YourApp/YourApp.csproj reference DynamicQueryBuilder/src/DynamicQueryBuilder/DynamicQueryBuilder.csproj
+<p>Buildix is not published on NuGet yet. Its old name was DynamicQueryBuilder, but the <code>DynamicQueryBuilder</code> package on nuget.org belongs to an unrelated project, so don't install it expecting this library.</p>
+<p>To try it, clone the repository and add a project reference to <code>src/Buildix/Buildix.csproj</code>. The library targets <code>net10.0</code> and <code>net8.0</code> and is compiled as C# 14, so building it needs the .NET 10 SDK. The clone's folder is named after the repository, <code>BuildiX</code>. From the folder that contains both the clone and your project:</p>
+<pre><code class="lang-bash">git clone https://github.com/gabriel-sisjr/BuildiX.git
+dotnet add YourApp/YourApp.csproj reference BuildiX/src/Buildix/Buildix.csproj
 </code></pre>
 <p>Or add the reference to your project file yourself:</p>
 <pre><code class="lang-xml">&lt;ItemGroup&gt;
-  &lt;ProjectReference Include=&quot;../DynamicQueryBuilder/src/DynamicQueryBuilder/DynamicQueryBuilder.csproj&quot; /&gt;
+  &lt;ProjectReference Include=&quot;../BuildiX/src/Buildix/Buildix.csproj&quot; /&gt;
 &lt;/ItemGroup&gt;
 </code></pre>
 <h2 id="-usage">🛠 Usage</h2>
-<h3 id="setting-up-dynamicquerybuilder">Setting Up DynamicQueryBuilder</h3>
+<h3 id="setting-up-buildix">Setting Up Buildix</h3>
 <ol>
 <li>Register the services in <code>Program.cs</code>. <code>AddDynamicQueryBuilder</code> takes a <code>DynamicQueryBuilderSettings</code> with the connection string and the database driver:</li>
 </ol>
-<pre><code class="lang-csharp">using DynamicQueryBuilder;
-using DynamicQueryBuilder.Models.Enums.Helpers.Databases;
-using DynamicQueryBuilder.Models.Helpers;
+<pre><code class="lang-csharp">using Buildix;
+using Buildix.Models.Enums.Helpers.Databases;
+using Buildix.Models.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -129,7 +129,7 @@ builder.Services.AddDynamicQueryBuilder(
 <ol start="2">
 <li>Inject the metadata reader where you need it. <code>GetDatabaseTablesMetaDataAsync</code> takes no arguments; the driver comes from the settings:</li>
 </ol>
-<pre><code class="lang-csharp">using DynamicQueryBuilder.Interfaces.Helpers;
+<pre><code class="lang-csharp">using Buildix.Interfaces.Helpers;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -240,8 +240,8 @@ CREATE TABLE orders (
 <p>You get a builder from <code>QueryBuilder.Create()</code>, from <code>new QueryBuilder()</code>, or as <code>IQueryBuilderSetup</code> from dependency injection. Either way, call <code>Setup</code> first: it takes a map of table names to column names. <code>GenerateSql</code> and <code>GenerateFormattedSql</code> throw <code>InvalidOperationException</code> if <code>Setup</code> wasn't called or if the <code>FROM</code> table isn't a key of the map. That's the only check: the column lists are never read.</p>
 <p><code>FromTable</code> upper-cases the table name before that lookup, so the keys must be upper-case. With <code>[&quot;Users&quot;]</code> instead of <code>[&quot;USERS&quot;]</code>, <code>GenerateSql</code> throws <code>Undefined or Invalid table.</code> A dictionary created with <code>StringComparer.OrdinalIgnoreCase</code> accepts either.</p>
 <p>The samples below use <code>QueryBuilder.Create()</code> and this map:</p>
-<pre><code class="lang-csharp">using DynamicQueryBuilder.Builders;
-using DynamicQueryBuilder.Models.Enums.SqlOperators;
+<pre><code class="lang-csharp">using Buildix.Builders;
+using Buildix.Models.Enums.SqlOperators;
 
 var tables = new Dictionary&lt;string, List&lt;string&gt;&gt;
 {
@@ -282,7 +282,7 @@ var tables = new Dictionary&lt;string, List&lt;string&gt;&gt;
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/gabriel-sisjr/DynamicQueryBuilder/blob/develop/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/gabriel-sisjr/BuildiX/blob/develop/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>
