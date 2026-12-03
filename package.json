@@ -1,8 +1,8 @@
 {
   "packageManager": "yarn@1.22.22",
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.2.4",
-    "commitlint": "^21.2.4",
+    "@commitlint/config-conventional": "^21.3.0",
+    "commitlint": "^21.3.0",
     "husky": "^9.1.7"
   },
   "scripts": {
